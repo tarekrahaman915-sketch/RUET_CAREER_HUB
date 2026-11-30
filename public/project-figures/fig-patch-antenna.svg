@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="380" rx="12" fill="url(#bg2)"/>
+  <rect width="720" height="380" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title & Figure Tag -->
+  <text x="35" y="32" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">FIGURE 2: S11 RETURN LOSS &amp; RADIATION PATTERN</text>
+  <text x="35" y="48" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Dual-Band Metamaterial Patch Antenna for 28 GHz and 38 GHz 5G NR Millimeter-Wave</text>
+
+  <!-- Left: S11 Return Loss Graph -->
+  <g transform="translate(50, 75)">
+    <rect width="320" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <!-- Grid -->
+    <line x1="50" y1="20" x2="300" y2="20" stroke="#1e293b" stroke-width="1"/>
+    <line x1="50" y1="60" x2="300" y2="60" stroke="#1e293b" stroke-width="1"/>
+    <line x1="50" y1="100" x2="300" y2="100" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
+    <line x1="50" y1="140" x2="300" y2="140" stroke="#1e293b" stroke-width="1"/>
+    <line x1="50" y1="180" x2="300" y2="180" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Axis Labels -->
+    <text x="15" y="24" fill="#64748b" font-family="monospace" font-size="9">0dB</text>
+    <text x="10" y="104" fill="#ef4444" font-family="monospace" font-size="9">-10dB</text>
+    <text x="10" y="184" fill="#64748b" font-family="monospace" font-size="9">-30dB</text>
+    <text x="120" y="215" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Frequency (GHz)</text>
+    <text x="75" y="200" fill="#64748b" font-family="monospace" font-size="9">24</text>
+    <text x="135" y="200" fill="#38bdf8" font-family="monospace" font-size="9">28</text>
+    <text x="210" y="200" fill="#64748b" font-family="monospace" font-size="9">34</text>
+    <text x="260" y="200" fill="#38bdf8" font-family="monospace" font-size="9">38</text>
+
+    <!-- S11 Resonant Curve -->
+    <path d="M 50 30 Q 80 35, 110 50 T 135 185 T 160 60 T 210 55 T 260 170 T 295 40" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    
+    <!-- Resonance Markers -->
+    <circle cx="135" cy="185" r="4" fill="#38bdf8"/>
+    <text x="110" y="170" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="bold">-31.4 dB @ 28 GHz</text>
+
+    <circle cx="260" cy="170" r="4" fill="#38bdf8"/>
+    <text x="215" y="155" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="bold">-28.2 dB @ 38 GHz</text>
+  </g>
+
+  <!-- Right: 3D Radiation Pattern & Microstrip Patch Layout -->
+  <g transform="translate(410, 75)">
+    <rect width="260" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="15" y="20" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">PATCH TOPOLOGY &amp; POLAR PATTERN</text>
+
+    <!-- Polar Coordinate Rings -->
+    <circle cx="130" cy="120" r="85" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="130" cy="120" r="60" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="130" cy="120" r="35" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <line x1="45" y1="120" x2="215" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="130" y1="35" x2="130" y2="205" stroke="#334155" stroke-width="1"/>
+
+    <!-- High Gain Main Lobe Pattern -->
+    <path d="M 130 120 C 105 100, 110 45, 130 38 C 150 45, 155 100, 130 120 Z" fill="rgba(99,102,241,0.3)" stroke="#6366f1" stroke-width="2.5"/>
+    <!-- Back lobes -->
+    <ellipse cx="130" cy="135" rx="14" ry="10" fill="rgba(99,102,241,0.2)" stroke="#818cf8" stroke-width="1.5"/>
+
+    <text x="135" y="55" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Peak Gain: 8.6 dBi</text>
+  </g>
+
+  <!-- Bottom Spec Bar -->
+  <rect x="40" y="318" width="640" height="42" rx="6" fill="#1e293b" opacity="0.8"/>
+  <text x="55" y="343" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Substrate: Rogers RT/duroid 5880 (εr = 2.2)</text>
+  <text x="320" y="343" fill="#22c55e" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Bandwidth: 1.8 GHz &amp; 2.2 GHz</text>
+  <text x="510" y="343" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Radiation Efficiency: 91%</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="heatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="380" rx="12" fill="url(#bg3)"/>
+  <rect width="720" height="380" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title & Figure Tag -->
+  <text x="35" y="32" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">FIGURE 3: NEURAL ARCHITECTURE &amp; ATTENTION HEATMAP</text>
+  <text x="35" y="48" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Automated Multi-Class Medical Lesion Classification via Attention-Guided CNN</text>
+
+  <!-- Input Image Frame -->
+  <g transform="translate(45, 85)">
+    <rect width="100" height="100" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="50" cy="50" r="30" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <ellipse cx="48" cy="48" rx="18" ry="14" fill="#ef4444" opacity="0.6"/>
+    <text x="12" y="125" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Input Skin Lesion</text>
+    <text x="22" y="140" fill="#64748b" font-family="monospace" font-size="9">224 × 224 × 3</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 160 135 L 185 135" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Feature Extraction Blocks -->
+  <g transform="translate(195, 70)">
+    <!-- Conv Block 1 -->
+    <rect x="0" y="15" width="28" height="100" rx="4" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="-4" y="135" fill="#a5b4fc" font-family="monospace" font-size="9">Conv2D</text>
+
+    <!-- Conv Block 2 -->
+    <rect x="42" y="25" width="28" height="80" rx="4" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="38" y="135" fill="#a5b4fc" font-family="monospace" font-size="9">ResBlock</text>
+
+    <!-- DenseNet Block -->
+    <rect x="84" y="35" width="32" height="60" rx="4" fill="#4f46e5" stroke="#a5b4fc" stroke-width="1.5"/>
+    <text x="82" y="135" fill="#a5b4fc" font-family="monospace" font-size="9">Dense</text>
+
+    <!-- Self-Attention Layer -->
+    <rect x="130" y="40" width="34" height="50" rx="4" fill="#047857" stroke="#10b981" stroke-width="2"/>
+    <text x="125" y="135" fill="#34d399" font-family="monospace" font-size="9">Attention</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 375 135 L 400 135" stroke="#10b981" stroke-width="2" fill="none"/>
+
+  <!-- Attention Grad-CAM Heatmap -->
+  <g transform="translate(415, 85)">
+    <rect width="100" height="100" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <!-- Heatmap overlay circles -->
+    <circle cx="50" cy="50" r="32" fill="url(#heatGrad)" opacity="0.75"/>
+    <ellipse cx="48" cy="48" rx="14" ry="12" fill="#ef4444" opacity="0.9"/>
+    <text x="14" y="125" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Grad-CAM Map</text>
+    <text x="18" y="140" fill="#64748b" font-family="monospace" font-size="9">Salient Regions</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 530 135 L 555 135" stroke="#22c55e" stroke-width="2" fill="none"/>
+
+  <!-- Classification Output Confidences -->
+  <g transform="translate(570, 75)">
+    <rect width="115" height="135" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="12" y="24" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Class Predictions</text>
+
+    <!-- Melanoma Bar -->
+    <text x="12" y="48" fill="#ef4444" font-family="system-ui, sans-serif" font-size="9" font-weight="bold">Melanoma: 97.4%</text>
+    <rect x="12" y="52" width="90" height="6" rx="2" fill="#1e293b"/>
+    <rect x="12" y="52" width="87" height="6" rx="2" fill="#ef4444"/>
+
+    <!-- Benign Bar -->
+    <text x="12" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Nevus: 2.1%</text>
+    <rect x="12" y="80" width="90" height="6" rx="2" fill="#1e293b"/>
+    <rect x="12" y="80" width="4" height="6" rx="2" fill="#3b82f6"/>
+
+    <!-- Seborrheic Bar -->
+    <text x="12" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Keratosis: 0.5%</text>
+    <rect x="12" y="108" width="90" height="6" rx="2" fill="#1e293b"/>
+    <rect x="12" y="108" width="2" height="6" rx="2" fill="#3b82f6"/>
+  </g>
+
+  <!-- Bottom Spec Bar -->
+  <rect x="40" y="318" width="640" height="42" rx="6" fill="#1e293b" opacity="0.8"/>
+  <text x="55" y="343" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Dataset: ISIC 2020 (33,126 images)</text>
+  <text x="310" y="343" fill="#22c55e" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Sensitivity: 97.2% | Specificity: 98.4%</text>
+  <text x="545" y="343" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">AUC: 0.988</text>
+</svg>

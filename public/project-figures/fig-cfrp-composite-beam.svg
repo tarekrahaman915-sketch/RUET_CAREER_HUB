@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stressGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="380" rx="12" fill="url(#bg6)"/>
+  <rect width="720" height="380" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title & Figure Tag -->
+  <text x="35" y="32" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">FIGURE 6: FINITE ELEMENT STRESS &amp; HYSTERESIS ENVELOPE</text>
+  <text x="35" y="48" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Seismic Strengthening of RC Beams Using High-Modulus Carbon-Fiber Reinforced Polymer (CFRP)</text>
+
+  <!-- Left: Beam Deflection & Stress Distribution -->
+  <g transform="translate(50, 75)">
+    <rect width="320" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="24" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">FEA VON-MISES STRESS PROFILE</text>
+
+    <!-- Support Pillars -->
+    <polygon points="40,165 25,195 55,195" fill="#475569"/>
+    <polygon points="280,165 265,195 295,195" fill="#475569"/>
+
+    <!-- Deflected Beam Shape -->
+    <path d="M 40 140 Q 160 170, 280 140 L 280 155 Q 160 185, 40 155 Z" fill="url(#stressGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <!-- Applied Load Vector Arrows -->
+    <g transform="translate(160, 65)">
+      <line x1="0" y1="0" x2="0" y2="60" stroke="#ef4444" stroke-width="4"/>
+      <polygon points="0,68 -6,56 6,56" fill="#ef4444"/>
+      <text x="-25" y="-8" fill="#ef4444" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">P = 240 kN</text>
+    </g>
+
+    <!-- CFRP Layer Label -->
+    <line x1="160" y1="183" x2="160" y2="210" stroke="#10b981" stroke-width="2"/>
+    <text x="80" y="222" fill="#10b981" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">3-Ply High-Modulus CFRP Laminate</text>
+  </g>
+
+  <!-- Right: Load-Deflection Hysteresis Curve -->
+  <g transform="translate(400, 75)">
+    <rect width="270" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="24" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">CYCLIC HYSTERESIS LOOP</text>
+
+    <!-- Axes -->
+    <line x1="40" y1="20" x2="40" y2="195" stroke="#475569" stroke-width="1.5"/>
+    <line x1="40" y1="195" x2="250" y2="195" stroke="#475569" stroke-width="1.5"/>
+    <text x="10" y="25" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Load (kN)</text>
+    <text x="170" y="212" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Deflection (mm)</text>
+
+    <!-- Control Beam (Unreinforced - Red Dashed) -->
+    <path d="M 40 195 Q 100 130, 150 115" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="135" y="105" fill="#ef4444" font-family="system-ui, sans-serif" font-size="9">Control (145 kN)</text>
+
+    <!-- CFRP Retrofitted Beam (Solid Green) -->
+    <path d="M 40 195 Q 120 100, 210 50" fill="none" stroke="#10b981" stroke-width="3"/>
+    <circle cx="210" cy="50" r="4" fill="#10b981"/>
+    <text x="145" y="42" fill="#10b981" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">CFRP Retrofit (248 kN)</text>
+
+    <text x="55" y="170" fill="#22c55e" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">+71% Ultimate Flexural Strength</text>
+  </g>
+
+  <!-- Bottom Spec Bar -->
+  <rect x="40" y="318" width="640" height="42" rx="6" fill="#1e293b" opacity="0.8"/>
+  <text x="55" y="343" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Tensile Modulus: 240 GPa</text>
+  <text x="290" y="343" fill="#22c55e" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Energy Dissipation: +54% Higher Ductility</text>
+  <text x="535" y="343" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Standards: ACI 440.2R</text>
+</svg>
