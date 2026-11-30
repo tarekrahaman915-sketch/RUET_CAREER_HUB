@@ -1,5 +1,4 @@
 import useReveal from '../../hooks/useReveal.js'
-import AIChatbotSection from './AIChatbotSection.jsx'
 
 const ROLES = [
   {
@@ -144,8 +143,66 @@ export default function Features() {
         </div>
       </section>
 
-      {/* AI CAREER & ACADEMIC ADVISOR CHATBOT */}
-      <AIChatbotSection />
+      {/* AI CAREER & ACADEMIC ADVISOR CTA */}
+      <section className="section" id="ai-advisor" style={{ padding: '48px 0 32px' }}>
+        <div className="wrap">
+          <div
+            style={{
+              background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(14, 165, 233, 0.05) 100%)',
+              border: '1px solid rgba(59, 130, 246, 0.3)',
+              borderRadius: 20,
+              padding: '36px 32px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 24,
+              boxShadow: '0 12px 36px rgba(0, 0, 0, 0.25)',
+            }}
+          >
+            <div style={{ maxWidth: 560 }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', padding: '4px 12px', borderRadius: 999, marginBottom: 12 }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 8px #22c55e' }} />
+                <span style={{ fontSize: 12, fontWeight: 600, color: '#4ade80' }}>RUET Career AI Advisor · 24/7 Live</span>
+              </div>
+              <h2 style={{ fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, margin: '0 0 10px', color: 'var(--text)' }}>
+                Need guideline? We're here to help.
+              </h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: 15, margin: 0, lineHeight: 1.6 }}>
+                Get instant advice on <strong>DAAD & US higher studies</strong>, <strong>Embedded & Software engineering roadmaps</strong>, <strong>undergraduate research</strong>, and <strong>ATS resume preparation</strong>.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => window.openAIChat && window.openAIChat()}
+                style={{
+                  background: 'linear-gradient(135deg, #0084ff 0%, #0066cc 100%)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: 12,
+                  padding: '14px 24px',
+                  fontSize: 14.5,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  boxShadow: '0 6px 20px rgba(0, 132, 255, 0.4)',
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 132, 255, 0.55)' }}
+                onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 132, 255, 0.4)' }}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 3c-5.5 0-10 3.8-10 8.5 0 2.7 1.5 5.1 3.9 6.6-.2 1.4-1 2.9-2.1 3.8 2.2.1 4.5-.6 6.1-1.7.7.2 1.4.3 2.1.3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/>
+                </svg>
+                <span>Need guideline? Ask AI Advisor</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

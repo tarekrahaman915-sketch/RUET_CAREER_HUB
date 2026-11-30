@@ -3,6 +3,7 @@ import AppRoutes from './routes/AppRoutes.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { LanguageProvider } from './context/LanguageContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import FloatingAIChatbot from './components/common/FloatingAIChatbot.jsx'
 import api from './services/apiClient.js'
 import './App.css'
 
@@ -22,6 +23,7 @@ export default function App() {
         <AuthProvider>
           <div className="app-shell">
             <AppRoutes />
+            <FloatingAIChatbot />
           </div>
         </AuthProvider>
       </LanguageProvider>
