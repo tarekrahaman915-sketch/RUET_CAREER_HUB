@@ -28,7 +28,29 @@ export default function People() {
 
   // Registered members and real RUET faculty/student records, prioritizing profiles with photos and ETE department
   const source = useMemo(() => {
-    const liveList = live || []
+    const rawLive = live || []
+    const liveList = rawLive.map((p) => {
+      const match = REAL_PEOPLE.find(
+        (r) =>
+          (r.email && p.email && r.email.toLowerCase() === p.email.toLowerCase()) ||
+          r.name.trim().toLowerCase() === p.name.trim().toLowerCase()
+      )
+      if (match) {
+        return {
+          ...match,
+          ...p,
+          photoUrl: p.photoUrl || match.photoUrl,
+          researchAreas: (p.researchAreas && p.researchAreas.length > 0) ? p.researchAreas : match.researchAreas,
+          bio: p.bio || match.bio,
+          headline: p.headline || match.headline,
+          education: (p.education && p.education.length > 0) ? p.education : match.education,
+          publications: (p.publications && p.publications.length > 0) ? p.publications : match.publications,
+          studentProfile: { ...(match.studentProfile || {}), ...(p.studentProfile || {}) },
+          contactLinks: { ...(match.contactLinks || {}), ...(p.contactLinks || {}) },
+        }
+      }
+      return p
+    })
     const emails = new Set(liveList.map((p) => (p.email || '').toLowerCase()).filter(Boolean))
     const names = new Set(liveList.map((p) => p.name.toLowerCase()))
     const rest = REAL_PEOPLE.filter((p) => !emails.has((p.email || '').toLowerCase()) && !names.has(p.name.toLowerCase()))

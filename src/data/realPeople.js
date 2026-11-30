@@ -258,5 +258,55 @@ export const REAL_STUDENTS = roster.map(([id, name]) => ({
   isReal: true,
 }))
 
-export const REAL_PEOPLE = [...REAL_FACULTY, ...OTHER_RUET_FACULTY, ...REAL_STUDENTS]
+export const FEATURED_RUET_STUDENTS = [
+  {
+    _id: 'stu-tarek-rahman',
+    name: 'Tarek Rahman',
+    role: 'Student',
+    department: ETE,
+    studentId: '2004001',
+    headline: 'Undergraduate Researcher · Department of ETE, RUET (Batch 2020)',
+    bio: 'Undergraduate student and researcher at the Department of Electronics & Telecommunication Engineering (ETE), Rajshahi University of Engineering & Technology (RUET). Research focuses on high-frequency LLC resonant converters, synchronous rectification, embedded systems, and wireless networks.',
+    photoUrl: '/faculty-photos/photo109.jpg',
+    education: [
+      'BSc in Electronics and Telecommunication Engineering (ETE), RUET (Batch 2020)'
+    ],
+    researchAreas: [
+      'Resonant Power Converters (LLC)',
+      'Embedded Systems & Firmware',
+      'Wireless & Microwave Communications',
+      'Power Electronics & Control Systems'
+    ],
+    studentProfile: {
+      studentId: '2004001',
+      batch: '2020',
+      semester: '8th',
+      researchInterest: 'High-frequency resonant converters, synchronous rectification, 5G wireless systems and IoT',
+      careerInterest: 'Graduate Research Assistantship (PhD/MS) & Power Electronics / Firmware Engineering',
+      skills: ['Embedded C', 'Python', 'MATLAB', 'Simulink', 'Altium / KiCad', 'Power Electronics', 'CST Studio'],
+      portfolio: {
+        github: 'https://github.com/tarekrahaman915-sketch',
+      }
+    },
+    contactLinks: {
+      github: 'https://github.com/tarekrahaman915-sketch',
+      email: 'tarekrahaman915@gmail.com'
+    },
+    publications: [
+      {
+        _id: 'tarek-p1',
+        title: 'Analytical Modeling and Optimal Design of High-Frequency LLC Resonant Converters with Synchronous Rectification',
+        authors: 'Tarek Rahman, et al.',
+        venue: 'IEEE Conference on Telecommunications and Photonics (ICTP)',
+        year: '2024',
+        type: 'Conference',
+        link: 'https://scholar.google.com'
+      }
+    ],
+    hasFullDetails: true,
+    isReal: true,
+  }
+]
+
+export const REAL_PEOPLE = [...REAL_FACULTY, ...FEATURED_RUET_STUDENTS, ...OTHER_RUET_FACULTY, ...REAL_STUDENTS]
 export const findRealPerson = (id) => REAL_PEOPLE.find((p) => p._id === id)

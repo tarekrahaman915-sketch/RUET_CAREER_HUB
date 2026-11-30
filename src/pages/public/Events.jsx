@@ -14,7 +14,7 @@ function isPast(dateStr) {
 }
 
 export default function Events() {
-  const { data: events, loading, isSample } = useApiOrSample('/events', (d) => d.events, SAMPLE_EVENTS)
+  const { data: events, loading, isSample, retrying, refresh } = useApiOrSample('/events', (d) => d.events, SAMPLE_EVENTS)
   const { user, setUser } = useStudent()
   const studentSignedIn = isStudent() && !isSample
   const [params] = useSearchParams()
@@ -45,7 +45,22 @@ export default function Events() {
           )}
         </p>
 
-        {isSample && <SampleNotice>Showing sample events. Start the server and run <code>npm run seed</code> to see live ones and enable registration.</SampleNotice>}
+        {isSample && (
+          <SampleNotice>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+              <span>Showing preview events while connecting to the live database...</span>
+              <button
+                type="button"
+                onClick={refresh}
+                disabled={retrying}
+                className="btn btn-ghost btn-sm"
+                style={{ fontSize: 12, padding: '4px 10px', height: 'auto', border: '1px solid var(--line)' }}
+              >
+                {retrying ? 'Connecting…' : '🔄 Refresh live events'}
+              </button>
+            </div>
+          </SampleNotice>
+        )}
 
         {!loading && events.length === 0 && (
           <p style={{ color: 'var(--text-faint)', fontSize: 13.5, marginTop: 30 }}>

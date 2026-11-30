@@ -1,4 +1,5 @@
 import useReveal from '../../hooks/useReveal.js'
+import AIChatbotSection from './AIChatbotSection.jsx'
 
 const ROLES = [
   {
@@ -94,26 +95,9 @@ const PILLARS = [
   { num: '08', title: 'Startup Hub', desc: 'Pitch decks, co-founder search, and investor connect.' },
 ]
 
-function QRGrid() {
-  // Decorative only — not a real scannable code.
-  const cells = [
-    1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0,
-    1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0,
-  ]
-  return (
-    <div className="qr">
-      {cells.map((on, i) => (
-        <div key={i} className={on ? 'on' : ''} />
-      ))}
-    </div>
-  )
-}
-
 export default function Features() {
   const [aiRef, aiVisible] = useReveal()
   const [pillarsRef, pillarsVisible] = useReveal()
-  const [idCardRef, idCardVisible] = useReveal()
-  const [idListRef, idListVisible] = useReveal()
 
   return (
     <>
@@ -160,50 +144,8 @@ export default function Features() {
         </div>
       </section>
 
-      {/* DIGITAL IDENTITY */}
-      <section className="section" id="identity">
-        <div className="wrap">
-          <div className="identity">
-            <div ref={idCardRef} className={`reveal ${idCardVisible ? 'in' : ''}`}>
-              <div className="id-card">
-                <div className="id-top">
-                  <span className="mono" style={{ fontSize: 11, color: 'var(--text-faint)' }}>RUET-CH / 2026</span>
-                  <span className="id-badge">✓ VERIFIED</span>
-                </div>
-                <div className="id-name">Nusrat Jahan</div>
-                <div className="id-role">RUET · Batch 2027</div>
-                <QRGrid />
-                <div className="id-url">carrierhub.ruet/nusrat.jahan</div>
-              </div>
-            </div>
-
-            <div ref={idListRef} className={`identity-list reveal ${idListVisible ? 'in' : ''}`}>
-              <h2 style={{ marginBottom: 8 }}>One verified profile, wired everywhere.</h2>
-              <div className="identity-item">
-                <div className="identity-dot" />
-                <div>
-                  <h4>Verified badges</h4>
-                  <p>Student, alumni, faculty, and recruiter accounts are checked before they go live.</p>
-                </div>
-              </div>
-              <div className="identity-item">
-                <div className="identity-dot" />
-                <div>
-                  <h4>QR digital ID card</h4>
-                  <p>Scans straight to a public career profile — no app required to view it.</p>
-                </div>
-              </div>
-              <div className="identity-item">
-                <div className="identity-dot" />
-                <div>
-                  <h4>A personal career URL</h4>
-                  <p>One link for your resume, transcript, GitHub, and research publications.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* AI CAREER & ACADEMIC ADVISOR CHATBOT */}
+      <AIChatbotSection />
     </>
   )
 }

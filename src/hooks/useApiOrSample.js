@@ -1,29 +1,65 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import api from '../services/apiClient.js'
 
 /**
  * Loads `path` from the API and pulls the list out with `pick(data)`.
- * If the request fails or the list is empty, returns `sample` instead and
- * sets `isSample` so the page can say so.
+ * If the request fails or is empty, falls back to `sample` with automatic
+ * background retry so users aren't stuck on sample data if the server was
+ * temporarily spinning up from sleep.
  */
 export default function useApiOrSample(path, pick, sample) {
-  const [state, setState] = useState({ data: [], loading: true, isSample: false })
+  const [state, setState] = useState({ data: [], loading: true, isSample: false, retrying: false })
+  const retryTimerRef = useRef(null)
 
-  useEffect(() => {
+  const loadData = useCallback((isManual = false) => {
     let alive = true
+    if (isManual) {
+      setState((prev) => ({ ...prev, retrying: true }))
+    }
+
     api
       .get(path)
       .then((res) => {
-        const list = pick(res) || []
         if (!alive) return
-        setState(list.length ? { data: list, loading: false, isSample: false } : { data: sample, loading: false, isSample: true })
+        const list = pick(res) || []
+        if (list.length > 0) {
+          setState({ data: list, loading: false, isSample: false, retrying: false })
+        } else {
+          setState({ data: sample, loading: false, isSample: true, retrying: false })
+        }
       })
-      .catch(() => alive && setState({ data: sample, loading: false, isSample: true }))
+      .catch(() => {
+        if (!alive) return
+        setState((prev) => ({
+          data: prev.data.length > 0 ? prev.data : sample,
+          loading: false,
+          isSample: true,
+          retrying: false,
+        }))
+
+        // Auto-retry once after 4 seconds if Render server was sleeping
+        if (!isManual && !retryTimerRef.current) {
+          retryTimerRef.current = setTimeout(() => {
+            retryTimerRef.current = null
+            loadData(false)
+          }, 4000)
+        }
+      })
+
     return () => {
       alive = false
+      if (retryTimerRef.current) clearTimeout(retryTimerRef.current)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path])
+  }, [path, pick, sample])
 
-  return state
+  useEffect(() => {
+    const cleanup = loadData(false)
+    return () => {
+      if (cleanup) cleanup()
+    }
+  }, [loadData])
+
+  const refresh = useCallback(() => loadData(true), [loadData])
+
+  return { ...state, refresh }
 }

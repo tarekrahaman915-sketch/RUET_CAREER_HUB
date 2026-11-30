@@ -117,7 +117,7 @@ export default function Navbar() {
             <NavLink to="/resources" target="_self" className={linkClass} onClick={handleNav('/resources')}>{t('nav_resources')}</NavLink>
             <NavLink to="/companies" target="_self" className={linkClass} onClick={handleNav('/companies')}>{t('nav_companies')}</NavLink>
             <NavLink to="/study-abroad" target="_self" className={linkClass} onClick={handleNav('/study-abroad')}>{t('nav_studyAbroad')}</NavLink>
-            <NavLink to="/people" target="_self" className={linkClass} onClick={handleNav('/people')}>{t('nav_people')}</NavLink>
+            <NavLink to="/people" target="_self" className={linkClass} onClick={handleNav('/people')}>{t('nav_people') || 'Find people'}</NavLink>
             {studentOrVisitor && <NavLink to="/mentors" target="_self" className={linkClass} onClick={handleNav('/mentors')}>{t('nav_mentors')}</NavLink>}
             {studentOrVisitor && <NavLink to="/careers" target="_self" className={linkClass} onClick={handleNav('/careers')}>{t('nav_careers')}</NavLink>}
           </div>
@@ -172,7 +172,7 @@ export default function Navbar() {
           <NavLink to="/resources" target="_self" onClick={handleNav('/resources')}>{t('nav_resources')}</NavLink>
           <NavLink to="/companies" target="_self" onClick={handleNav('/companies')}>{t('nav_companies')}</NavLink>
           <NavLink to="/study-abroad" target="_self" onClick={handleNav('/study-abroad')}>{t('nav_studyAbroad')}</NavLink>
-          <NavLink to="/people" target="_self" onClick={handleNav('/people')}>{t('nav_people')}</NavLink>
+          <NavLink to="/people" target="_self" onClick={handleNav('/people')}>{t('nav_people') || 'Find people'}</NavLink>
           {studentOrVisitor && <NavLink to="/mentors" target="_self" onClick={handleNav('/mentors')}>{t('nav_mentors')}</NavLink>}
           {studentOrVisitor && <NavLink to="/careers" target="_self" onClick={handleNav('/careers')}>{t('nav_careers')}</NavLink>}
           {studentOrVisitor && <NavLink to="/roadmaps" target="_self" onClick={handleNav('/roadmaps')}>{t('nav_roadmaps')}</NavLink>}
