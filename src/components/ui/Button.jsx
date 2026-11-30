@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 /**
  * variant: 'primary' | 'secondary' | 'ghost' | 'success' | 'warning' | 'danger'
@@ -19,12 +19,26 @@ export default function Button({
   loading = false,
   className = '',
   style,
+  target,
 }) {
+  const navigate = useNavigate()
   const cls = `btn btn-${variant} ${block ? 'btn-block' : ''} ${loading ? 'is-loading' : ''} ${className}`.trim()
 
   if (to) {
     return (
-      <Link to={to} className={cls} style={style}>
+      <Link
+        to={to}
+        target={target || '_self'}
+        className={cls}
+        style={style}
+        onClick={(e) => {
+          onClick?.(e)
+          if (!e.defaultPrevented) {
+            e.preventDefault()
+            navigate(to)
+          }
+        }}
+      >
         {children}
       </Link>
     )

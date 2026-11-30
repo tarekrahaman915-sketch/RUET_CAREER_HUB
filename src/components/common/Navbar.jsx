@@ -95,25 +95,31 @@ export default function Navbar() {
 
   const linkClass = ({ isActive }) => (isActive ? 'active' : '')
 
+  const handleNav = (to) => (e) => {
+    e.preventDefault()
+    setOpen(false)
+    navigate(to)
+  }
+
   return (
     <header className="site-header">
       <div className="wrap">
         <nav className="site-nav">
-          <NavLink to="/" className="logo">
+          <NavLink to="/" target="_self" className="logo" onClick={handleNav('/')}>
             <Logo />
             RUET Carrier HUB
           </NavLink>
 
           <div className="nav-links">
-            <NavLink to="/jobs" className={linkClass}>{t('nav_jobs')}</NavLink>
-            <NavLink to="/events" className={linkClass}>{t('nav_events')}</NavLink>
-            <NavLink to="/research" className={linkClass}>{t('nav_research')}</NavLink>
-            <NavLink to="/resources" className={linkClass}>{t('nav_resources')}</NavLink>
-            <NavLink to="/companies" className={linkClass}>{t('nav_companies')}</NavLink>
-            <NavLink to="/study-abroad" className={linkClass}>{t('nav_studyAbroad')}</NavLink>
-            <NavLink to="/people" className={linkClass}>{t('nav_people')}</NavLink>
-            {studentOrVisitor && <NavLink to="/mentors" className={linkClass}>{t('nav_mentors')}</NavLink>}
-            {studentOrVisitor && <NavLink to="/careers" className={linkClass}>{t('nav_careers')}</NavLink>}
+            <NavLink to="/jobs" target="_self" className={linkClass} onClick={handleNav('/jobs')}>{t('nav_jobs')}</NavLink>
+            <NavLink to="/events" target="_self" className={linkClass} onClick={handleNav('/events')}>{t('nav_events')}</NavLink>
+            <NavLink to="/research" target="_self" className={linkClass} onClick={handleNav('/research')}>{t('nav_research')}</NavLink>
+            <NavLink to="/resources" target="_self" className={linkClass} onClick={handleNav('/resources')}>{t('nav_resources')}</NavLink>
+            <NavLink to="/companies" target="_self" className={linkClass} onClick={handleNav('/companies')}>{t('nav_companies')}</NavLink>
+            <NavLink to="/study-abroad" target="_self" className={linkClass} onClick={handleNav('/study-abroad')}>{t('nav_studyAbroad')}</NavLink>
+            <NavLink to="/people" target="_self" className={linkClass} onClick={handleNav('/people')}>{t('nav_people')}</NavLink>
+            {studentOrVisitor && <NavLink to="/mentors" target="_self" className={linkClass} onClick={handleNav('/mentors')}>{t('nav_mentors')}</NavLink>}
+            {studentOrVisitor && <NavLink to="/careers" target="_self" className={linkClass} onClick={handleNav('/careers')}>{t('nav_careers')}</NavLink>}
           </div>
 
           <div className="nav-cta">
@@ -160,17 +166,17 @@ export default function Navbar() {
         </nav>
 
         <div className={`mobile-menu ${open ? 'open' : ''}`}>
-          <NavLink to="/jobs" onClick={() => setOpen(false)}>{t('nav_jobs')}</NavLink>
-          <NavLink to="/events" onClick={() => setOpen(false)}>{t('nav_events')}</NavLink>
-          <NavLink to="/research" onClick={() => setOpen(false)}>{t('nav_research')}</NavLink>
-          <NavLink to="/resources" onClick={() => setOpen(false)}>{t('nav_resources')}</NavLink>
-          <NavLink to="/companies" onClick={() => setOpen(false)}>{t('nav_companies')}</NavLink>
-          <NavLink to="/study-abroad" onClick={() => setOpen(false)}>{t('nav_studyAbroad')}</NavLink>
-          <NavLink to="/people" onClick={() => setOpen(false)}>{t('nav_people')}</NavLink>
-          {studentOrVisitor && <NavLink to="/mentors" onClick={() => setOpen(false)}>{t('nav_mentors')}</NavLink>}
-          {studentOrVisitor && <NavLink to="/careers" onClick={() => setOpen(false)}>{t('nav_careers')}</NavLink>}
-          {studentOrVisitor && <NavLink to="/roadmaps" onClick={() => setOpen(false)}>{t('nav_roadmaps')}</NavLink>}
-          <NavLink to="/about" onClick={() => setOpen(false)}>{t('nav_about')}</NavLink>
+          <NavLink to="/jobs" target="_self" onClick={handleNav('/jobs')}>{t('nav_jobs')}</NavLink>
+          <NavLink to="/events" target="_self" onClick={handleNav('/events')}>{t('nav_events')}</NavLink>
+          <NavLink to="/research" target="_self" onClick={handleNav('/research')}>{t('nav_research')}</NavLink>
+          <NavLink to="/resources" target="_self" onClick={handleNav('/resources')}>{t('nav_resources')}</NavLink>
+          <NavLink to="/companies" target="_self" onClick={handleNav('/companies')}>{t('nav_companies')}</NavLink>
+          <NavLink to="/study-abroad" target="_self" onClick={handleNav('/study-abroad')}>{t('nav_studyAbroad')}</NavLink>
+          <NavLink to="/people" target="_self" onClick={handleNav('/people')}>{t('nav_people')}</NavLink>
+          {studentOrVisitor && <NavLink to="/mentors" target="_self" onClick={handleNav('/mentors')}>{t('nav_mentors')}</NavLink>}
+          {studentOrVisitor && <NavLink to="/careers" target="_self" onClick={handleNav('/careers')}>{t('nav_careers')}</NavLink>}
+          {studentOrVisitor && <NavLink to="/roadmaps" target="_self" onClick={handleNav('/roadmaps')}>{t('nav_roadmaps')}</NavLink>}
+          <NavLink to="/about" target="_self" onClick={handleNav('/about')}>{t('nav_about')}</NavLink>
           <div style={{ display: 'flex', gap: 10 }}>
             <button className="icon-toggle wide" onClick={toggleLang}>{lang === 'en' ? 'বাংলা' : 'English'}</button>
             <button className="icon-toggle wide" onClick={toggleTheme}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
@@ -181,13 +187,13 @@ export default function Navbar() {
                 <Avatar person={user} size={40} />
                 <span><b>{user.name}</b><small>{user.email}</small></span>
               </div>
-              <NavLink to={DASHBOARD_BY_ROLE[user.role] || '/'} onClick={() => setOpen(false)}>Dashboard</NavLink>
-              {user.role !== 'Recruiter' && <NavLink to="/messages" onClick={() => setOpen(false)}>Messages{unread > 0 ? ` (${unread})` : ''}</NavLink>}
+              <NavLink to={DASHBOARD_BY_ROLE[user.role] || '/'} target="_self" onClick={handleNav(DASHBOARD_BY_ROLE[user.role] || '/')}>Dashboard</NavLink>
+              {user.role !== 'Recruiter' && <NavLink to="/messages" target="_self" onClick={handleNav('/messages')}>Messages{unread > 0 ? ` (${unread})` : ''}</NavLink>}
               <button className="icon-toggle wide" onClick={() => { signOut(); setOpen(false); navigate('/') }}>Sign out</button>
             </>
           ) : (
             <>
-              <NavLink to="/login" onClick={() => setOpen(false)}>{t('nav_signIn')}</NavLink>
+              <NavLink to="/login" target="_self" onClick={handleNav('/login')}>{t('nav_signIn')}</NavLink>
               <Button to="/register" variant="primary" block>{t('nav_createProfile')}</Button>
             </>
           )}
