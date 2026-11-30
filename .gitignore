@@ -35,3 +35,7 @@ Thumbs.db
 
 # Old nested directory artifact
 RUET_Carrier_Hub_Website_v6/
+
+# Python artifacts
+__pycache__/
+*.pyc

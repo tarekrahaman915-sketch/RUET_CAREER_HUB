@@ -1,4 +1,5 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const rawBase = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim().replace(/\/+$/, '')
+const BASE_URL = rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`
 
 /**
  * Thin fetch wrapper: attaches the JWT (if signed in), JSON-encodes plain
