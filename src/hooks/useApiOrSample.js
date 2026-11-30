@@ -8,7 +8,8 @@ import api from '../services/apiClient.js'
  * temporarily spinning up from sleep.
  */
 export default function useApiOrSample(path, pick, sample) {
-  const [state, setState] = useState({ data: [], loading: true, isSample: false, retrying: false })
+  // Stale-while-revalidate: render bundled data immediately for 0ms response time, then update from API
+  const [state, setState] = useState({ data: sample || [], loading: false, isSample: false, retrying: false })
   const retryTimerRef = useRef(null)
 
   const loadData = useCallback((isManual = false) => {

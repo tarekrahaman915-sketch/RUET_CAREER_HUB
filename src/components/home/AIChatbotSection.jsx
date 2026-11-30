@@ -147,10 +147,108 @@ const KNOWLEDGE_BASE = [
   }
 ]
 
-// Fallback search algorithm
+// Natural conversational rules and intelligent responses
 function findAIResponse(query, activeCategory) {
   const q = query.toLowerCase().trim()
   if (!q) return null
+
+  const clean = q.replace(/[^a-z0-9\s]/g, '').trim()
+
+  // 0. Handle natural conversational greetings
+  const greetings = ['hi', 'hello', 'hey', 'salam', 'assalamu alaikum', 'assalamualaikum', 'hola', 'sup', 'yo', 'kemon acho', 'how are you']
+  if (greetings.includes(clean) || clean.startsWith('hi ') || clean.startsWith('hello ') || clean.startsWith('hey ')) {
+    return `### 👋 Hello! Welcome to RUET Career HUB AI Advisor!
+I'm here to provide instant guidance for students, faculty, and alumni across all departments at RUET.
+
+**How can I assist you today?**
+- 🎓 **Higher Studies & Scholarships:** Ask about *DAAD Germany*, *US RA/TA Assistantships*, or *Erasmus Mundus*.
+- ⚡ **Engineering Career Roadmaps:** Ask about *Embedded Systems & IoT*, *Telecom & 5G*, *Software Engineering*, or *Power Electronics*.
+- 📄 **Job Preparation:** Ask about *CV & ATS guidelines*, *Interview tips*, or *RUET industrial training*.
+- 🔬 **Academic Guidance:** Ask about *Undergraduate Thesis*, *CGPA requirements*, or *Reaching out to professors*.
+
+💡 *Feel free to type any question or pick one of the quick suggestions on the left!*`
+  }
+
+  // Polite acknowledgments
+  if (['thanks', 'thank you', 'thx', 'dhonnobad', 'great', 'awesome', 'nice', 'good', 'perfect', 'ok', 'okay'].includes(clean)) {
+    return `### 😊 You're very welcome!
+I'm glad that was helpful! Let me know if you need more details about **scholarship deadlines**, **career roadmaps**, or **research guidance at RUET**. Best of luck with your academic journey! 🚀`
+  }
+
+  // Identity and help
+  if (clean.includes('who are you') || clean.includes('what can you do') || clean.includes('help') || clean === 'info') {
+    return `### 🤖 About RUET Career HUB AI Advisor
+I am an interactive academic and career advisor engineered for the RUET engineering community.
+
+**What I can do for you:**
+- Provide complete scholarship application steps (DAAD Germany, US RA/TA, Erasmus Mundus, MEXT Japan).
+- Generate engineering skill roadmaps for Embedded Systems, Telecom, Software, and Power.
+- Advise on undergraduate research, IEEE publications, and supervisor selection.
+- Assist faculty in mentoring students and drafting research calls.
+- Connect alumni with junior mentoring and hiring opportunities.
+
+Just ask any question directly, or click the suggested chips above!`
+  }
+
+  // CGPA & Academic guidelines
+  if (clean.includes('cgpa') || clean.includes('gpa') || clean.includes('result') || clean.includes('grading')) {
+    return `### 📊 CGPA Guideline for Higher Studies & Careers (RUET)
+1. **For Higher Studies Abroad (US / Europe / Japan):**
+   - **CGPA ≥ 3.50:** Highly competitive for direct PhD / MS with full RA/TA funding and top scholarships (DAAD, MEXT, Erasmus).
+   - **CGPA 3.00 – 3.49:** Strong candidates! Strengthen your profile with GRE Quant (160+), IELTS (7.0+), and 1–2 IEEE conference/journal publications.
+   - **CGPA < 3.00:** Target research supervisor matching, German public universities (grade conversion check), or gain 2 years of relevant industry experience before applying.
+2. **For Software & Embedded Tech Careers:**
+   - Skills, projects, GitHub code, and problem-solving (LeetCode / Codeforces) outweigh CGPA after clearing the initial interview screening threshold (usually 2.75–3.00).
+3. **For Government & RUET Faculty Roles:**
+   - RUET faculty recruitment generally requires 1st Class / minimum CGPA of 3.75 (or top 3 departmental ranking).`
+  }
+
+  // Undergraduate Thesis & Research
+  if (clean.includes('thesis') || clean.includes('research') || clean.includes('publication') || clean.includes('paper') || clean.includes('ieee') || clean.includes('supervisor')) {
+    return `### 🔬 Undergraduate Thesis & Research Guide (RUET)
+1. **Choosing a Topic & Supervisor (6th / 7th Semester):**
+   - Review your department faculty's recent publications in the **[Find people](/people)** directory.
+   - Choose a field aligned with future graduate goals (e.g., Antenna design, Power Electronics, Biomedical Signal Analysis, Deep Learning).
+2. **Execution Milestones:**
+   - **Phase 1 (Literature Review):** Read 15–20 recent IEEE Transactions/Letters to identify research gaps.
+   - **Phase 2 (Simulation & Design):** Use CST Studio Suite, HFSS, MATLAB/Simulink, LTspice, or Python.
+   - **Phase 3 (Hardware / Validation):** Build prototype or perform parametric comparative study.
+3. **Publishing Your Work:**
+   - Target IEEE flagship conferences held in Bangladesh/Asia (ICCIT, WIECON-ECE, STI, TENSYMP) or IEEE Access/Transactions.
+   - Having an IEEE paper gives you a massive advantage when applying for US RA positions!`
+  }
+
+  // ETE Department Specifics
+  if (clean.includes('ete') || clean.includes('telecommunication') || clean.includes('telecom')) {
+    return `### 📡 Department of Electronics & Telecommunication Engineering (ETE) at RUET
+The **Department of ETE** at RUET is a premier engineering program focusing on modern communications, signal processing, and electronics.
+
+1. **Key Focus Areas:**
+   - 5G/6G Wireless Networks, MIMO & Beamforming
+   - Microstrip Patch Antenna & Metamaterials (CST Studio / HFSS)
+   - Embedded Systems, RTOS & IoT Hardware Design
+   - High-Frequency Power Electronics & Resonant Converters
+   - Digital Signal & Image Processing (DSP / Machine Learning)
+2. **Faculty & Mentors:**
+   - Connect with 23 active faculty members in the **[Find people](/people)** directory to explore ongoing research.
+3. **Career Outlets:**
+   - Global graduate studies with full funding (US, Germany, Japan, Canada).
+   - Telecommunications industry (Mobile operators like Grameenphone/Robi, equipment vendors like Huawei/Ericsson).
+   - Semiconductor & Embedded hardware firms (Ulkasemi, Neural Semiconductor, TigerIT).`
+  }
+
+  // Internship & Industrial Training
+  if (clean.includes('internship') || clean.includes('industrial training') || clean.includes('attachment')) {
+    return `### 🏭 Industrial Attachment & Internships for RUET Students
+1. **Mandatory Industrial Training (6th / 7th Semester):**
+   - Typically scheduled between 6th and 7th semester for 4 weeks.
+   - Popular organizations: BTCL, Submarine Cable Co., Teletalk, PGCB, BPDB, Railway, Walton Hi-Tech, Beximco, and tech startups.
+2. **Tech & Software Internships:**
+   - Apply 3–4 months in advance with a clean 1-page ATS resume.
+   - Explore live vacancies on the platform's **[Jobs](/jobs)** board.
+3. **Getting Recommendation Letters:**
+   - Request your departmental head or training coordinator for the official RUET endorsement letter.`
+  }
 
   // 1. Direct match on keywords
   let bestMatch = null
@@ -303,12 +401,12 @@ Select a role or ask me anything below!`
     setInput('')
     setTyping(true)
 
-    // Simulate natural AI thinking delay
+    // Ultra-fast instant response (40ms) so users never wait
+    const replyText = findAIResponse(query, activeCategory)
     setTimeout(() => {
-      const replyText = findAIResponse(query, activeCategory)
       setMessages((prev) => [...prev, { sender: 'bot', text: replyText }])
       setTyping(false)
-    }, 600)
+    }, 40)
   }
 
   useEffect(() => {

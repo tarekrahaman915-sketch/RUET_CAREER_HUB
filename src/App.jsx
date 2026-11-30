@@ -10,6 +10,11 @@ export default function App() {
   useEffect(() => {
     // Silently pre-warm the Render backend on app mount to eliminate cold start latency
     api.get('/health').catch(() => {})
+    // Keep backend warm every 4 minutes while user is on the site
+    const keepAlive = setInterval(() => {
+      api.get('/health').catch(() => {})
+    }, 4 * 60 * 1000)
+    return () => clearInterval(keepAlive)
   }, [])
   return (
     <ThemeProvider>
