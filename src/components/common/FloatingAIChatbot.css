@@ -2,7 +2,7 @@
 
 .floating-ai-chatbot-root {
   position: fixed;
-  bottom: 24px;
+  bottom: 72px;
   right: 24px;
   z-index: 9999;
   display: flex;
@@ -144,12 +144,12 @@
 /* Floating Chat Window (Popup) */
 .floating-chat-window {
   position: fixed;
-  bottom: 96px;
+  bottom: 144px;
   right: 24px;
   width: 380px;
   max-width: calc(100vw - 32px);
-  height: 530px;
-  max-height: calc(100vh - 120px);
+  height: 520px;
+  max-height: calc(100vh - 170px);
   background: var(--panel, #0b1120);
   border: 1px solid var(--line-bright, #334155);
   border-radius: 18px;
@@ -479,14 +479,14 @@
 /* Mobile responsive view */
 @media (max-width: 480px) {
   .floating-ai-chatbot-root {
-    bottom: 16px;
+    bottom: 68px;
     right: 16px;
   }
   .floating-chat-window {
     right: 12px;
-    bottom: 84px;
+    bottom: 132px;
     width: calc(100vw - 24px);
-    height: calc(100vh - 100px);
+    height: calc(100vh - 150px);
     max-height: 520px;
   }
   .floating-action-btn {
