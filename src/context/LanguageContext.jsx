@@ -24,7 +24,7 @@ const STRINGS = {
     nav_roadmaps: 'Roadmaps',
 
     hero_eyebrow: 'RUET career platform, open to every department',
-    hero_headline: 'Find your next job, lab or scholarship.',
+    hero_headline: 'Build your career, next Job and Scholarship.',
     hero_sub: 'RUET students, alumni, faculty and recruiters in one place: job openings, mentors, research projects and funded study abroad.',
     hero_cta1: 'Create your profile',
     hero_cta2: 'Explore study abroad',
@@ -148,7 +148,7 @@ const STRINGS = {
     nav_roadmaps: 'রোডম্যাপ',
 
     hero_eyebrow: 'সকল বিভাগের জন্য RUET ক্যারিয়ার প্ল্যাটফর্ম',
-    hero_headline: 'আপনার পরবর্তী চাকরি, গবেষণা বা স্কলারশিপ খুঁজে নিন।',
+    hero_headline: 'আপনার ক্যারিয়ার গড়ুন, পরবর্তী চাকরি ও স্কলারশিপ।',
     hero_sub: 'RUET-এর শিক্ষার্থী, প্রাক্তন শিক্ষার্থী, শিক্ষক ও নিয়োগকর্তারা এক জায়গায় — চাকরির বিজ্ঞপ্তি, মেন্টর, গবেষণা প্রকল্প এবং বিদেশে ফান্ডেড উচ্চশিক্ষা।',
     hero_cta1: 'প্রোফাইল তৈরি করুন',
     hero_cta2: 'বিদেশে পড়াশোনা দেখুন',
