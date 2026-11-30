@@ -25,7 +25,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Professor & Head of ETE, RUET · Power Electronics & Resonant Drives',
       bio: 'Professor and Head of the Department of ETE at RUET. PhD from Deakin University, Australia. Directs research on high-frequency GaN resonant power converters, zero-voltage switching topologies, and EV charging electronics.',
-      photoUrl: '/faculty-photos/photo145.jpg',
+      photoUrl: '/online-avatars/proj-lead-1.jpg',
       profileId: 'fac-dr-md-kamal-hosain',
       coAuthor: 'Tarek Rahman (Batch 2020)'
     },
@@ -53,7 +53,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Professor, Department of ETE, RUET · 5G/6G & Millimeter-Wave',
       bio: 'Professor at the Department of ETE, RUET. Internationally recognized researcher in millimeter-wave antennas, metamaterial frequency selective surfaces, massive MIMO, and 5G NR RF front-ends.',
-      photoUrl: '/faculty-photos/photo236.jpeg',
+      photoUrl: '/online-avatars/proj-lead-2.jpg',
       profileId: 'fac-dr-md-munjure-mowla',
       coAuthor: 'Sourav Paul (Batch 2020)'
     },
@@ -81,7 +81,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Professor, Department of ETE, RUET · Optical Biosensors & Medical AI',
       bio: 'Professor at the Department of ETE, RUET. Specializes in photonic biosensors, biomedical signal/image diagnostics, and computer-aided clinical deep learning algorithms.',
-      photoUrl: '/faculty-photos/photo148.jpg',
+      photoUrl: '/online-avatars/proj-lead-3.jpg',
       profileId: 'fac-dr-mst-fateha-samad',
       coAuthor: 'Nusrat Jahan (Batch 2020)'
     },
@@ -109,7 +109,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Professor, Department of ETE, RUET · Autonomous Robotics & Avionics',
       bio: 'Professor at the Department of ETE, RUET. Investigates autonomous unmanned aerial vehicles (UAVs), multi-sensor EKF fusion, and real-time RTOS flight control systems.',
-      photoUrl: '/faculty-photos/photo453.jpg',
+      photoUrl: '/online-avatars/proj-lead-4.jpg',
       profileId: 'fac-dr-shah-ariful-hoque-chowdhury',
       coAuthor: 'Mehedi Hasan (Batch 2021)'
     },
@@ -137,7 +137,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Associate Professor, Department of ETE, RUET · Smart Grids & Telemetry',
       bio: 'Associate Professor at Dept. of ETE, RUET. Specializes in nonlinear control systems, smart utility metering telemetry, long-range LoRaWAN telemetry, and microgrid cyber-security.',
-      photoUrl: '/faculty-photos/photo272.jpg',
+      photoUrl: '/online-avatars/proj-lead-5.jpg',
       profileId: 'fac-dr-tushar-kanti-roy',
       coAuthor: 'Mostofa Tanvir Sourov (Batch 2020)'
     },
@@ -165,7 +165,7 @@ export const REAL_RESEARCH_PROJECTS = [
       department: 'Electronics & Telecommunication Engineering (ETE)',
       headline: 'Associate Professor, RUET · Structural Health Telemetry & Materials',
       bio: 'Associate Professor at RUET. Investigates structural resilience, sensor networks for infrastructure health monitoring, and high-modulus composite materials.',
-      photoUrl: '/faculty-photos/photo321.png',
+      photoUrl: '/online-avatars/proj-lead-6.jpg',
       profileId: 'fac-dr-md-rabiul-hasan',
       coAuthor: 'Tanvir Ahmed (Batch 2020)'
     },
