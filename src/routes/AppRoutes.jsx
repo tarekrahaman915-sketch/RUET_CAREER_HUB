@@ -36,6 +36,7 @@ import PublicProfileEditor from '../pages/shared/PublicProfileEditor.jsx'
 
 import StudentOverview from '../pages/student/Overview.jsx'
 import StudentProfile from '../pages/student/Profile.jsx'
+import StudentCVGenerator from '../pages/student/CVGenerator.jsx'
 import StudentDocuments from '../pages/student/Documents.jsx'
 import StudentSkills from '../pages/student/Skills.jsx'
 import StudentProjects from '../pages/student/Projects.jsx'
@@ -119,6 +120,7 @@ export default function AppRoutes() {
         >
           <Route index element={<StudentOverview />} />
           <Route path="profile" element={<StudentProfile />} />
+          <Route path="cv" element={<StudentCVGenerator />} />
           <Route path="documents" element={<StudentDocuments />} />
           <Route path="skills" element={<StudentSkills />} />
           <Route path="projects" element={<StudentProjects />} />

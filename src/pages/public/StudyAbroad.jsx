@@ -235,6 +235,30 @@ export default function StudyAbroad() {
             const tr = tracker[s._id]
             return (
               <article className="sch-card" key={s._id}>
+                {s.figureUrl && (
+                  <div
+                    style={{
+                      borderRadius: 'var(--radius)',
+                      overflow: 'hidden',
+                      marginBottom: 12,
+                      border: '1px solid var(--line)',
+                      background: '#07101f',
+                    }}
+                  >
+                    <img
+                      src={s.figureUrl}
+                      alt={`${s.title} Official Portal Figure`}
+                      style={{
+                        width: '100%',
+                        height: 'auto',
+                        maxHeight: 145,
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
                 <div className="sch-card-top">
                   <span className="sch-flag" aria-hidden="true">{COUNTRY_FLAGS[s.country] || '🌍'}</span>
                   <div>
@@ -281,6 +305,23 @@ export default function StudyAbroad() {
       <Modal isOpen={Boolean(selected)} onClose={closeDetails} title={selected?.title} wide>
         {selected && (
           <div className="sch-detail">
+            {selected.figureUrl && (
+              <div
+                style={{
+                  borderRadius: 'var(--radius)',
+                  overflow: 'hidden',
+                  marginBottom: 16,
+                  border: '1px solid var(--line)',
+                  background: '#07101f',
+                }}
+              >
+                <img
+                  src={selected.figureUrl}
+                  alt={selected.title}
+                  style={{ width: '100%', height: 'auto', maxHeight: 200, objectFit: 'contain', display: 'block' }}
+                />
+              </div>
+            )}
             <p className="sch-detail-sub">
               <span aria-hidden="true">{COUNTRY_FLAGS[selected.country] || '🌍'}</span> {selected.provider} · {selected.country}
             </p>

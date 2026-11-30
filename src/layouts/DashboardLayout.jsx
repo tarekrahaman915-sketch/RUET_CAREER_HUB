@@ -7,6 +7,7 @@ const NAV_BY_ROLE = {
   student: [
     { label: 'Overview', to: '/student', end: true },
     { label: 'Profile', to: '/student/profile' },
+    { label: 'CV Generator', to: '/student/cv' },
     { label: 'Documents', to: '/student/documents' },
     { label: 'Skills', to: '/student/skills' },
     { label: 'Projects', to: '/student/projects' },

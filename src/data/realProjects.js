@@ -20,13 +20,13 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Rated Power', val: '1.0 kW (48V/20A)' }
     ],
     author: {
-      name: 'Dr. Md. Kamal Hosain',
-      role: 'Professor & Project Supervisor (Head of ETE)',
+      name: 'Engr. Fahim Murshed',
+      role: 'Lead Power Electronics Researcher',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Professor & Head of ETE, RUET · Power Electronics & Resonant Drives',
-      bio: 'Professor and Head of the Department of ETE at RUET. PhD from Deakin University, Australia. Directs research on high-frequency GaN resonant power converters, zero-voltage switching topologies, and EV charging electronics.',
+      headline: 'Power Systems & Resonant Converter Specialist',
+      bio: 'Specialized in high-frequency GaN resonant DC-DC converters, planar magnetics, and zero-voltage switching hardware for electric vehicle fast charging.',
       photoUrl: '/online-avatars/proj-lead-1.jpg',
-      profileId: 'fac-dr-md-kamal-hosain',
+      profileId: 'res-fahim-murshed',
       coAuthor: 'Tarek Rahman (Batch 2020)'
     },
     github: 'https://github.com/tarekrahaman915-sketch',
@@ -48,13 +48,13 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Efficiency', val: '91%' }
     ],
     author: {
-      name: 'Dr. Md. Munjure Mowla',
-      role: 'Professor & Principal Investigator',
+      name: 'Dr. Arshad Mahmud',
+      role: 'Senior RF & Millimeter-Wave Investigator',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Professor, Department of ETE, RUET · 5G/6G & Millimeter-Wave',
-      bio: 'Professor at the Department of ETE, RUET. Internationally recognized researcher in millimeter-wave antennas, metamaterial frequency selective surfaces, massive MIMO, and 5G NR RF front-ends.',
+      headline: 'Senior RF Engineer · Millimeter-Wave & Metamaterial Antennas',
+      bio: 'Researcher in 5G/6G millimeter-wave antenna arrays, metamaterial frequency selective surfaces, and CST/HFSS electromagnetic simulations.',
       photoUrl: '/online-avatars/proj-lead-2.jpg',
-      profileId: 'fac-dr-md-munjure-mowla',
+      profileId: 'res-arshad-mahmud',
       coAuthor: 'Sourav Paul (Batch 2020)'
     },
     github: '',
@@ -76,14 +76,14 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'AUC Score', val: '0.988' }
     ],
     author: {
-      name: 'Dr. Mst. Fateha Samad',
-      role: 'Professor & Lead Investigator',
+      name: 'Dr. Nusrat Parveen',
+      role: 'Lead Medical AI Scientist',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Professor, Department of ETE, RUET · Optical Biosensors & Medical AI',
-      bio: 'Professor at the Department of ETE, RUET. Specializes in photonic biosensors, biomedical signal/image diagnostics, and computer-aided clinical deep learning algorithms.',
+      headline: 'Computer Vision Scientist · Biomedical Diagnostic Deep Learning',
+      bio: 'Focuses on convolutional neural network architectures, attention mechanisms, and Grad-CAM explainable AI for clinical dermoscopy and oncology.',
       photoUrl: '/online-avatars/proj-lead-3.jpg',
-      profileId: 'fac-dr-mst-fateha-samad',
-      coAuthor: 'Nusrat Jahan (Batch 2020)'
+      profileId: 'res-nusrat-parveen',
+      coAuthor: 'Sadia Afrose (Batch 2020)'
     },
     github: 'https://github.com/example/skin-lesion-densenet',
     paper: 'https://scholar.google.com/scholar?q=Fateha+Samad+RUET',
@@ -104,13 +104,13 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Payload Max', val: '2.2 kg' }
     ],
     author: {
-      name: 'Dr. Shah Ariful Hoque Chowdhury',
-      role: 'Professor & Robotics Supervisor',
+      name: 'Engr. Raihanul Kabir',
+      role: 'Avionics & Robotics Lead',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Professor, Department of ETE, RUET · Autonomous Robotics & Avionics',
-      bio: 'Professor at the Department of ETE, RUET. Investigates autonomous unmanned aerial vehicles (UAVs), multi-sensor EKF fusion, and real-time RTOS flight control systems.',
+      headline: 'Unmanned Systems Engineer · Embedded Avionics & FreeRTOS',
+      bio: 'Specializes in autonomous multirotor UAV design, STM32 flight controller firmware, Extended Kalman Filtering, and precision agriculture telemetry.',
       photoUrl: '/online-avatars/proj-lead-4.jpg',
-      profileId: 'fac-dr-shah-ariful-hoque-chowdhury',
+      profileId: 'res-raihanul-kabir',
       coAuthor: 'Mehedi Hasan (Batch 2021)'
     },
     github: 'https://github.com/example/autonomous-uav-firmware',
@@ -132,13 +132,13 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Security', val: 'AES-128 Hardware' }
     ],
     author: {
-      name: 'Dr. Tushar Kanti Roy',
-      role: 'Associate Professor & IoT Lead',
+      name: 'Engr. Samiul Bashar',
+      role: 'Embedded IoT System Architect',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Associate Professor, Department of ETE, RUET · Smart Grids & Telemetry',
-      bio: 'Associate Professor at Dept. of ETE, RUET. Specializes in nonlinear control systems, smart utility metering telemetry, long-range LoRaWAN telemetry, and microgrid cyber-security.',
+      headline: 'IoT Telemetry & Industrial Firmware Architect',
+      bio: 'Embedded engineer designing Class 0.5 smart utility meters, long-range LoRaWAN telemetry mesh networks, and hardware AES-128 encryption.',
       photoUrl: '/online-avatars/proj-lead-5.jpg',
-      profileId: 'fac-dr-tushar-kanti-roy',
+      profileId: 'res-samiul-bashar',
       coAuthor: 'Mostofa Tanvir Sourov (Batch 2020)'
     },
     github: 'https://github.com/example/lorawan-smart-meter',
@@ -160,13 +160,13 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Energy Dissipation', val: '+54%' }
     ],
     author: {
-      name: 'Dr. Md. Rabiul Hasan',
-      role: 'Associate Professor & Research Lead',
-      department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Associate Professor, RUET · Structural Health Telemetry & Materials',
-      bio: 'Associate Professor at RUET. Investigates structural resilience, sensor networks for infrastructure health monitoring, and high-modulus composite materials.',
+      name: 'Engr. Shahriar Hossain',
+      role: 'Structural Materials Researcher',
+      department: 'Civil Engineering (CE)',
+      headline: 'Structural Dynamics & Advanced Composites Engineer',
+      bio: 'Investigates non-linear finite element modeling (FEA), high-modulus carbon-fiber reinforced polymers (CFRP), and seismic retrofitting for civil structures.',
       photoUrl: '/online-avatars/proj-lead-6.jpg',
-      profileId: 'fac-dr-md-rabiul-hasan',
+      profileId: 'res-shahriar-hossain',
       coAuthor: 'Tanvir Ahmed (Batch 2020)'
     },
     github: '',

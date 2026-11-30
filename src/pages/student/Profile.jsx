@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useStudent } from '../../context/StudentContext.jsx'
 import Input from '../../components/ui/Input.jsx'
 import Button from '../../components/ui/Button.jsx'
@@ -47,9 +48,14 @@ export default function Profile() {
 
   return (
     <div>
-      <div className="dash-head">
-        <h1>Complete profile</h1>
-        <p>This is what appears on your public career profile, QR ID card, and generated CV.</p>
+      <div className="dash-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <h1>Complete profile</h1>
+          <p>This is what appears on your public career profile, QR ID card, and generated CV.</p>
+        </div>
+        <Link to="/student/cv" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+          <span>📄</span> Generate Professional CV →
+        </Link>
       </div>
 
       <form onSubmit={onSubmit}>
