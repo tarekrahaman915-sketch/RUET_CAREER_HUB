@@ -18,7 +18,7 @@ const STRINGS = {
     nav_createProfile: 'Create profile',
 
     nav_studyAbroad: 'Study abroad',
-    nav_people: 'People',
+    nav_people: 'Find people',
     nav_mentors: 'Mentors',
     nav_careers: 'Careers',
     nav_roadmaps: 'Roadmaps',
@@ -142,7 +142,7 @@ const STRINGS = {
     nav_createProfile: 'প্রোফাইল তৈরি করুন',
 
     nav_studyAbroad: 'বিদেশে পড়াশোনা',
-    nav_people: 'মানুষ',
+    nav_people: 'মানুষ খুঁজুন',
     nav_mentors: 'মেন্টর',
     nav_careers: 'ক্যারিয়ার',
     nav_roadmaps: 'রোডম্যাপ',

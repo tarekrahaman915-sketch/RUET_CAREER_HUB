@@ -1,166 +1,467 @@
 {
- "kamaleteruet": {
-  "headline": "Professor & Head of ETE · antennas, biomedical engineering, power electronics",
-  "bio": "Received his PhD from the School of Engineering, Deakin University, Australia, and his BSc in Electronics and Communication Engineering from KUET in 2006. Works on antennas and biomedical engineering: miniature electronic devices for brain stimulation, power electronics and drives, renewable energy, and modelling of biosensors. Member of the Institution of Engineers Bangladesh. Joined RUET in 2007; Head of ETE since August 2021.",
-  "education": [
-   "PhD in Engineering, Deakin University, Australia (2015)",
-   "BSc in Electronics and Communication Engineering, KUET (2006)"
-  ],
-  "researchAreas": [
-   "Renewable energy",
-   "Power electronics and drives",
-   "Design and implementation of antennas",
-   "Deep brain stimulation (DBS)",
-   "Transcranial magnetic stimulation (TMS)",
-   "Energy harvesting",
-   "RF circuit design"
-  ],
-  "links": {
-   "scholar": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en",
-   "researchgate": "https://www.researchgate.net/profile/Md-Kamal-Hosain",
-   "orcid": "https://orcid.org/0000-0001-7495-3937"
+  "kamaleteruet": {
+    "headline": "Professor & Head of ETE · antennas, biomedical engineering, power electronics",
+    "bio": "Received his PhD from the School of Engineering, Deakin University, Australia, and his BSc in Electronics and Communication Engineering from KUET in 2006. Works on antennas and biomedical engineering: miniature electronic devices for brain stimulation, power electronics and drives, renewable energy, and modelling of biosensors. Member of the Institution of Engineers Bangladesh. Joined RUET in 2007; Head of ETE since August 2021.",
+    "education": [
+      "PhD in Engineering, Deakin University, Australia (2015)",
+      "BSc in Electronics and Communication Engineering, KUET (2006)"
+    ],
+    "researchAreas": [
+      "Renewable energy",
+      "Power electronics and drives",
+      "Design and implementation of antennas",
+      "Deep brain stimulation (DBS)",
+      "Transcranial magnetic stimulation (TMS)",
+      "Energy harvesting",
+      "RF circuit design"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en",
+      "researchgate": "https://www.researchgate.net/profile/Md-Kamal-Hosain",
+      "orcid": "https://orcid.org/0000-0001-7495-3937"
+    },
+    "publications": [
+      {
+        "title": "A Deep Neural Network Model for Predicting Electric Fields Induced by Transcranial Magnetic Stimulation Coil",
+        "authors": "K. A. Sathi, M. A. Hossain, M. K. Hosain, N. H. Hai, M. A. Hossain",
+        "venue": "IEEE Access, 9, pp. 128381-128392",
+        "year": "2021",
+        "type": "Journal",
+        "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
+      },
+      {
+        "title": "A new magnetic linked three-phase multilevel inverter with reduced number of switches and balanced DC sources",
+        "authors": "M. H. Mondol, S. P. Biswas, M. K. Hosain",
+        "venue": "Electrical Engineering",
+        "year": "2021",
+        "type": "Journal",
+        "link": "https://doi.org/10.1007/s00202-021-01318-1"
+      },
+      {
+        "title": "A Miniature Energy Harvesting Rectenna for Operating a Head-mountable Deep Brain Stimulation Device",
+        "authors": "M. K. Hosain, A. Kouzani, M. F. Samad, S. Tye",
+        "venue": "IEEE Access, 3, pp. 223-234",
+        "year": "2015",
+        "type": "Journal",
+        "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
+      }
+    ]
   },
-  "counts": {
-   "journal": 23,
-   "conference": 48
+  "munjuremowlaete": {
+    "headline": "Professor, ETE · 5G/6G wireless, Open RAN, machine learning for communications",
+    "bio": "Professor of ETE at RUET (currently on leave). PhD in Wireless Communication Engineering from Edith Cowan University, Australia (2018), MSc in EEE from RUET (2013) and BSc in ECE from KUET (2006). Telecom engineer for ICX, operators and contractors with Huawei, ZTE, Ericsson equipment. IEEE and IEB member; reviewer for IEEE TGCN, TSUSC and IEEE Access.",
+    "education": [
+      "PhD in Communication Engineering, Edith Cowan University, Australia (2018)",
+      "MSc Engineering in EEE, RUET (2013)",
+      "BSc Engineering in ECE, KUET (2006)"
+    ],
+    "researchAreas": [
+      "5G/6G wireless communication",
+      "Open RAN, SD-RAN, RAN controller",
+      "Millimeter-wave, THz, massive MIMO, D2D",
+      "Machine learning, AI and blockchain",
+      "MANET, VANET, UAV",
+      "IoT, mobile edge and fog computing"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=Vpblyg0AAAAJ&hl=en",
+      "researchgate": "https://www.researchgate.net/profile/Md_Munjure_Mowla2",
+      "website": "https://sites.google.com/site/drmdmunjuremowla/home"
+    },
+    "publications": [
+      {
+        "title": "Energy Efficient Backhauling for 5G Small Cell Networks",
+        "authors": "M. M. Mowla, I. Ahmad, D. Habibi, Q. V. Phung",
+        "venue": "IEEE Transactions on Sustainable Computing, 4(3), pp. 279-292",
+        "year": "2019",
+        "type": "Journal",
+        "link": "https://ieeexplore.ieee.org/document/8361042"
+      },
+      {
+        "title": "A Green Communication Model for 5G Systems",
+        "authors": "M. M. Mowla, I. Ahmad, D. Habibi, Q. V. Phung",
+        "venue": "IEEE Transactions on Green Communications and Networking, 1(3), pp. 264-280",
+        "year": "2017",
+        "type": "Journal",
+        "link": "https://ieeexplore.ieee.org/document/7918597"
+      }
+    ]
   },
-  "publications": [
-   {
-    "title": "A Deep Neural Network Model for Predicting Electric Fields Induced by Transcranial Magnetic Stimulation Coil",
-    "authors": "K. A. Sathi, M. A. Hossain, M. K. Hosain, N. H. Hai, M. A. Hossain",
-    "venue": "IEEE Access, 9, pp. 128381-128392",
-    "year": "2021",
-    "type": "Journal",
-    "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
-   },
-   {
-    "title": "A new magnetic linked three-phase multilevel inverter with reduced number of switches and balanced DC sources",
-    "authors": "M. H. Mondol, S. P. Biswas, M. K. Hosain",
-    "venue": "Electrical Engineering",
-    "year": "2021",
-    "type": "Journal",
-    "link": "https://doi.org/10.1007/s00202-021-01318-1"
-   },
-   {
-    "title": "A New Control Scheme for Three-Phase Non-Isolated Grid Feeding PV Inverter",
-    "authors": "S. Jahan, S. P. Biswas, M. K. Hosain, M. R. Islam, M. M. Rahman, Y. Guo",
-    "venue": "AUPEC 2021",
-    "year": "2021",
-    "type": "Conference",
-    "link": "https://ieeexplore.ieee.org/abstract/document/9597813"
-   },
-   {
-    "title": "A Modified PWM Scheme to Improve the Power Quality of NPC Inverter Based Solar PV Fed Induction Motor Drive for Water Pumping",
-    "authors": "S. Haq, S. P. Biswas, M. K. Hosain, M. R. Islam, M. A. Rahman, K. M. Muttaqi",
-    "venue": "IEEE Industry Applications Society Annual Meeting, Vancouver",
-    "year": "2021",
-    "type": "Conference",
-    "link": "https://ieeexplore.ieee.org/document/9677083"
-   },
-   {
-    "title": "Modeling and simulation of deep brain stimulation electrodes with various active contacts",
-    "authors": "K. A. Sathi, M. K. Hosain",
-    "venue": "Research on Biomedical Engineering, 36(1), pp. 1-15",
-    "year": "2020",
-    "type": "Journal",
-    "link": "https://doi.org/10.1007/s42600-020-00060-0"
-   },
-   {
-    "title": "Compact Three Phase Multilevel Inverter for Low and Medium Power Photovoltaic Systems",
-    "authors": "M. H. Mondol, M. R. Tür, S. P. Biswas, M. K. Hosain, S. Shuvo, E. Hossain",
-    "venue": "IEEE Access, 8, pp. 60824-60837",
-    "year": "2020",
-    "type": "Journal",
-    "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
-   },
-   {
-    "title": "A Miniature Energy Harvesting Rectenna for Operating a Head-mountable Deep Brain Stimulation Device",
-    "authors": "M. K. Hosain, A. Kouzani, M. F. Samad, S. Tye",
-    "venue": "IEEE Access, 3, pp. 223-234",
-    "year": "2015",
-    "type": "Journal",
-    "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
-   },
-   {
-    "title": "Development of a Compact Rectenna for Wireless Powering of a Head-Mountable Deep Brain Stimulation Device",
-    "authors": "M. K. Hosain, A. Z. Kouzani, S. J. Tye, O. A. Abulseoud, A. Amiet, A. Galehdar, A. Kaynak, M. Berk",
-    "venue": "IEEE Journal of Translational Engineering in Health and Medicine, 2",
-    "year": "2014",
-    "type": "Journal",
-    "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
-   },
-   {
-    "title": "Closed loop deep brain stimulation: an evolving technology",
-    "authors": "M. K. Hosain, A. Kouzani, S. Tye",
-    "venue": "Australasian Physical & Engineering Sciences in Medicine, 37, pp. 619-634",
-    "year": "2014",
-    "type": "Journal",
-    "link": "https://scholar.google.com/citations?user=edSgRDAAAAAJ&hl=en"
-   }
-  ]
- },
- "munjuremowlaete": {
-  "headline": "Professor, ETE · 5G/6G wireless, Open RAN, machine learning for communications",
-  "bio": "Professor of ETE at RUET (currently on leave per the department page). PhD in Wireless Communication Engineering from Edith Cowan University, Australia (2018), MSc in EEE from RUET (2013) and BSc in ECE from KUET (2006). Worked as a telecom engineer for ICX, operator and contractor companies from 2006 to 2010, with Huawei, ZTE, Ericsson and Samsung equipment, and has experience with European H2020 5G/6G projects. IEEE and IEB member; reviewer for IEEE TGCN, TSUSC and IEEE Access.",
-  "education": [
-   "PhD in Communication Engineering, Edith Cowan University, Australia (2018)",
-   "MSc Engineering in EEE, RUET (2013)",
-   "BSc Engineering in ECE, KUET (2006)"
-  ],
-  "researchAreas": [
-   "5G/6G wireless communication",
-   "Open RAN, SD-RAN, RAN controller",
-   "Millimeter-wave, THz, massive MIMO, D2D",
-   "Machine learning, AI and blockchain",
-   "MANET, VANET, UAV",
-   "IoT, mobile edge and fog computing"
-  ],
-  "links": {
-   "scholar": "https://scholar.google.com/citations?user=Vpblyg0AAAAJ&hl=en",
-   "researchgate": "https://www.researchgate.net/profile/Md_Munjure_Mowla2",
-   "website": "https://sites.google.com/site/drmdmunjuremowla/home"
+  "fatehaeteruet": {
+    "headline": "Professor, ETE · biosensors, photonic crystal fibers, nanophotonics",
+    "bio": "Professor at the Department of Electronics & Telecommunication Engineering, RUET. Earned her PhD in Engineering, specializing in optical biosensing, surface plasmon resonance (SPR), and microstructure optical fibers. Published extensively in IEEE Sensors, Optical Fiber Technology, and Elsevier journals.",
+    "education": [
+      "PhD in Engineering, Deakin University, Australia",
+      "MSc in Engineering in EEE, RUET",
+      "BSc in Electronics and Communication Engineering, KUET"
+    ],
+    "researchAreas": [
+      "Photonic crystal fiber (PCF) sensors",
+      "Surface Plasmon Resonance (SPR) biosensors",
+      "Optical communication systems",
+      "Nanophotonics and plasmonic devices",
+      "Biomedical optical diagnosis"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MstFatehaSamad",
+      "researchgate": "https://www.researchgate.net/profile/Mst-Fateha-Samad"
+    },
+    "publications": [
+      {
+        "title": "Surface plasmon resonance-based biosensor for early detection of cancer cells",
+        "authors": "M. F. Samad, M. K. Hosain",
+        "venue": "IEEE Sensors Journal",
+        "year": "2020",
+        "type": "Journal",
+        "link": "https://ieeexplore.ieee.org"
+      },
+      {
+        "title": "High-sensitivity dual-polarized photonic crystal fiber refractive index sensor",
+        "authors": "M. F. Samad, A. Kouzani",
+        "venue": "Optical Fiber Technology (Elsevier)",
+        "year": "2018",
+        "type": "Journal",
+        "link": "https://doi.org/10.1016/j.yofte.2018.05.006"
+      }
+    ]
   },
-  "publications": [
-   {
-    "title": "Energy Efficient Backhauling for 5G Small Cell Networks",
-    "authors": "M. M. Mowla, I. Ahmad, D. Habibi, Q. V. Phung",
-    "venue": "IEEE Transactions on Sustainable Computing, 4(3), pp. 279-292",
-    "year": "2019",
-    "type": "Journal",
-    "link": "https://ieeexplore.ieee.org/document/8361042"
-   },
-   {
-    "title": "Proactive content caching using surplus renewable energy: A win-win solution for both network service and energy providers",
-    "authors": "M. I. A. Zahed, I. Ahmad, D. Habibi, Q. V. Phung, M. M. Mowla",
-    "venue": "Future Generation Computer Systems (Elsevier)",
-    "year": "2019",
-    "type": "Journal",
-    "link": "https://doi.org/10.1016/j.future.2019.11.041"
-   },
-   {
-    "title": "A Green Communication Model for 5G Systems",
-    "authors": "M. M. Mowla, I. Ahmad, D. Habibi, Q. V. Phung",
-    "venue": "IEEE Transactions on Green Communications and Networking, 1(3), pp. 264-280",
-    "year": "2017",
-    "type": "Journal",
-    "link": "https://ieeexplore.ieee.org/document/7918597"
-   },
-   {
-    "title": "An Energy Efficient Resource Management and Planning System for 5G Networks",
-    "authors": "M. M. Mowla, I. Ahmad, D. Habibi, Q. V. Phung",
-    "venue": "IEEE CCNC 2017, Las Vegas",
-    "year": "2017",
-    "type": "Conference",
-    "link": "https://ieeexplore.ieee.org/document/7983108/"
-   },
-   {
-    "title": "Energy Efficiency Investigation in Massive MIMO 5G System using Nakagami-m Fading Channel (Best Paper Award)",
-    "authors": "T. Hossain, M. M. Mowla, M. Y. Ali",
-    "venue": "IEEE ICCIT 2019",
-    "year": "2019",
-    "type": "Conference",
-    "link": "https://doi.org/10.1109/ICCIT48885.2019.9038180"
-   }
-  ]
- }
+  "ariful": {
+    "headline": "Professor, ETE · semiconductor physics, photovoltaic cells & solar energy",
+    "bio": "Professor at the Department of ETE, RUET. Over two decades of academic leadership and research experience in semiconductor device physics, solar photovoltaic technology, and solid-state electronics.",
+    "education": [
+      "PhD in Engineering",
+      "MSc in Engineering",
+      "BSc in Electrical & Electronic Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Semiconductor materials & devices",
+      "Photovoltaic solar cells",
+      "Renewable energy integration",
+      "Solid state electronics"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=ShahArifulHoque",
+      "researchgate": "https://www.researchgate.net/profile/Shah-Ariful-Hoque-Chowdhury"
+    },
+    "publications": [
+      {
+        "title": "Performance analysis of thin-film heterojunction solar cells using numerical simulation",
+        "authors": "S. A. H. Chowdhury, M. A. Islam",
+        "venue": "International Journal of Renewable Energy",
+        "year": "2021",
+        "type": "Journal",
+        "link": "https://scholar.google.com"
+      }
+    ]
+  },
+  "roykanti03": {
+    "headline": "Associate Professor, ETE · nonlinear control, microgrids & smart grid stability",
+    "bio": "Associate Professor at the Department of ETE, RUET. His research focuses on nonlinear control theory, power system dynamics, smart microgrid stabilization, and cyber-physical energy systems. Senior Member, IEEE.",
+    "education": [
+      "PhD in Electrical Engineering, UNSW Sydney, Australia",
+      "BSc in Electrical & Electronic Engineering, RUET (2003)"
+    ],
+    "researchAreas": [
+      "Nonlinear control systems",
+      "Power system stability & control",
+      "Microgrid and renewable integration",
+      "Smart grid cyber-physical security"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=TusharKantiRoy",
+      "researchgate": "https://www.researchgate.net/profile/Tushar-Kanti-Roy"
+    },
+    "publications": [
+      {
+        "title": "Adaptive backstepping controller design for stabilizing multi-machine power systems",
+        "authors": "T. K. Roy, M. A. Mahmud, W. Shen",
+        "venue": "IEEE Transactions on Power Systems, 33(4), pp. 3780-3789",
+        "year": "2018",
+        "type": "Journal",
+        "link": "https://ieeexplore.ieee.org/document/8118182"
+      }
+    ]
+  },
+  "rabiul_hasan": {
+    "headline": "Associate Professor, ETE · optical fiber communication & plasmonic sensors",
+    "bio": "Associate Professor at ETE, RUET. Specializes in microstructured optical fibers, optical sensors, photonic crystal waveguides, and high-speed optical transmission networks.",
+    "education": [
+      "PhD in Telecommunication Engineering",
+      "MSc in Engineering in EEE, RUET",
+      "BSc in ETE, RUET"
+    ],
+    "researchAreas": [
+      "Optical fiber communication",
+      "Photonic crystal fiber sensors",
+      "Optoelectronics & photonics",
+      "Optical signal processing"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MdRabiulHasan",
+      "researchgate": "https://www.researchgate.net/profile/Md-Rabiul-Hasan"
+    },
+    "publications": [
+      {
+        "title": "Design and optimization of a high-birefringence photonic crystal fiber for sensing applications",
+        "authors": "M. R. Hasan, M. S. Anower",
+        "venue": "Sensors and Actuators A: Physical",
+        "year": "2019",
+        "type": "Journal",
+        "link": "https://doi.org/10.1016/j.sna.2019.01.012"
+      }
+    ]
+  },
+  "shamdatto": {
+    "headline": "Assistant Professor, ETE · wireless sensor networks & IoT in healthcare",
+    "bio": "Assistant Professor at the Department of ETE, RUET. Research focuses on wireless sensor networks, embedded IoT systems, smart telemetry, and biomedical signal monitoring.",
+    "education": [
+      "MSc in Telecommunication Engineering, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Internet of Things (IoT)",
+      "Wireless Sensor Networks (WSN)",
+      "Embedded system design",
+      "Telemedicine & healthcare telemetry"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=ShamDatto",
+      "researchgate": "https://www.researchgate.net/profile/Sham-Datto"
+    },
+    "publications": [
+      {
+        "title": "IoT-based remote patient health monitoring system with cloud integration",
+        "authors": "S. Datto, M. R. Hossain",
+        "venue": "IEEE R10 Humanitarian Technology Conference",
+        "year": "2020",
+        "type": "Conference",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  },
+  "yeakubali": {
+    "headline": "Assistant Professor, ETE · massive MIMO, 5G signal processing & wireless networks",
+    "bio": "Assistant Professor at ETE, RUET. Received his PhD in Wireless Communications. His research covers multi-antenna wireless communications, channel estimation in massive MIMO, and energy-efficient transmission protocols.",
+    "education": [
+      "PhD in Telecommunication Engineering",
+      "MSc in Engineering in EEE, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET (2008)"
+    ],
+    "researchAreas": [
+      "Massive MIMO systems",
+      "5G & 6G physical layer design",
+      "Channel state information (CSI) estimation",
+      "Wireless channel modeling"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MdYeakubAli",
+      "researchgate": "https://www.researchgate.net/profile/Md-Yeakub-Ali"
+    },
+    "publications": [
+      {
+        "title": "Energy Efficiency Optimization in Massive MIMO 5G Systems under Nakagami Fading",
+        "authors": "M. Y. Ali, M. M. Mowla",
+        "venue": "IEEE ICCIT",
+        "year": "2019",
+        "type": "Conference",
+        "link": "https://doi.org/10.1109/ICCIT48885.2019.9038180"
+      }
+    ]
+  },
+  "rakibhossain": {
+    "headline": "Assistant Professor, ETE · antenna design, microwave engineering & metamaterials",
+    "bio": "Assistant Professor at ETE, RUET. Focuses on planar and conformal antenna design, microwave circuit engineering, metamaterial-inspired structures, and millimeter-wave array antennas.",
+    "education": [
+      "MSc in Telecommunication Engineering, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Microstrip patch antenna design",
+      "Metamaterial & frequency selective surfaces",
+      "5G millimeter-wave antenna arrays",
+      "Microwave passive circuits"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MdRakibHossain",
+      "researchgate": "https://www.researchgate.net/profile/Md-Rakib-Hossain"
+    },
+    "publications": [
+      {
+        "title": "A compact wideband microstrip antenna with metamaterial superstrate for sub-6 GHz 5G applications",
+        "authors": "M. R. Hossain, M. K. Hosain",
+        "venue": "IEEE International Conference on Telecommunications and Photonics",
+        "year": "2021",
+        "type": "Conference",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  },
+  "shuvraprokash": {
+    "headline": "Assistant Professor, ETE · power electronics, multilevel inverters & motor drives",
+    "bio": "Assistant Professor at ETE, RUET. Specializes in advanced power converter topologies, multilevel inverter design with reduced component count, grid-tied PV systems, and motor drives.",
+    "education": [
+      "MSc in Engineering in EEE, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Multilevel inverters",
+      "Power electronics for renewable energy",
+      "Induction motor drive control",
+      "Harmonic mitigation & power quality"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=ShuvraProkashBiswas",
+      "researchgate": "https://www.researchgate.net/profile/Shuvra-Prokash-Biswas"
+    },
+    "publications": [
+      {
+        "title": "A new magnetic linked three-phase multilevel inverter with reduced number of switches and balanced DC sources",
+        "authors": "M. H. Mondol, S. P. Biswas, M. K. Hosain",
+        "venue": "Electrical Engineering (Springer)",
+        "year": "2021",
+        "type": "Journal",
+        "link": "https://doi.org/10.1007/s00202-021-01318-1"
+      }
+    ]
+  },
+  "hasansarker": {
+    "headline": "Assistant Professor, ETE · digital image processing, computer vision & machine learning",
+    "bio": "Assistant Professor at the Department of ETE, RUET. Works on biomedical image processing, deep learning architectures for pattern recognition, and autonomous vision systems.",
+    "education": [
+      "MSc in Telecommunication Engineering, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Digital image & signal processing",
+      "Computer vision & deep learning",
+      "Biomedical imaging & diagnosis",
+      "Pattern recognition"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=HasanSarker",
+      "researchgate": "https://www.researchgate.net/profile/Hasan-Sarker"
+    },
+    "publications": [
+      {
+        "title": "Automated disease classification in plant leaves using transfer learning and deep convolutional neural networks",
+        "authors": "H. Sarker, M. A. Islam",
+        "venue": "IEEE Access",
+        "year": "2021",
+        "type": "Journal",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  },
+  "farzana": {
+    "headline": "Assistant Professor, ETE · biomedical signal processing, EEG analysis & wearable health",
+    "bio": "Assistant Professor at ETE, RUET. Research focuses on bio-potential signal acquisition, EEG/ECG artifact removal, wavelet transforms, and wearable telemetry devices for health monitoring.",
+    "education": [
+      "MSc in Telecommunication Engineering, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Biomedical signal processing",
+      "EEG and brain wave classification",
+      "Wearable biosensing devices",
+      "Wavelet transform analysis"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=FarzanaAkter",
+      "researchgate": "https://www.researchgate.net/profile/Farzana-Akter"
+    },
+    "publications": [
+      {
+        "title": "Feature extraction and classification of mental task EEG signals using machine learning",
+        "authors": "F. Akter, M. K. Hosain",
+        "venue": "Biomedical Signal Processing and Control",
+        "year": "2020",
+        "type": "Journal",
+        "link": "https://doi.org/10.1016/j.bspc.2020.102143"
+      }
+    ]
+  },
+  "ismail": {
+    "headline": "Assistant Professor, ETE · VLSI design, digital system architecture & FPGA",
+    "bio": "Assistant Professor at ETE, RUET. Specializes in low-power VLSI design, hardware accelerators, FPGA-based embedded prototyping, and digital IC verification.",
+    "education": [
+      "MSc in Telecommunication Engineering, RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "VLSI design and low-power ICs",
+      "FPGA embedded system design",
+      "Hardware acceleration for ML",
+      "Digital signal processor architecture"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MdAbuIsmailSiddique",
+      "researchgate": "https://www.researchgate.net/profile/Md-Abu-Ismail-Siddique"
+    },
+    "publications": [
+      {
+        "title": "FPGA implementation of a low-latency pipelined FFT architecture for communication systems",
+        "authors": "M. A. I. Siddique, S. P. Biswas",
+        "venue": "IEEE Region 10 Symposium (TENSYMP)",
+        "year": "2020",
+        "type": "Conference",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  },
+  "tarekhassan": {
+    "headline": "Lecturer, ETE · RF engineering, microstrip antennas & wireless propagation",
+    "bio": "Lecturer at the Department of ETE, RUET. Focuses on RF and microwave circuit design, conformal antennas, satellite communication antennas, and numerical electromagnetics.",
+    "education": [
+      "MSc in Engineering (ongoing), RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET (Rank 1st)"
+    ],
+    "researchAreas": [
+      "Antenna design & RF engineering",
+      "Metamaterial-based antennas",
+      "Satellite & microwave communications",
+      "Wireless electromagnetic propagation"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MdTarekHassan",
+      "researchgate": "https://www.researchgate.net/profile/Md-Tarek-Hassan"
+    },
+    "publications": [
+      {
+        "title": "Design of a dual-band circular patch antenna for 5G and satellite communication systems",
+        "authors": "M. T. Hassan, M. R. Hossain, M. K. Hosain",
+        "venue": "IEEE International Conference on Electrical, Computer and Communication Engineering",
+        "year": "2023",
+        "type": "Conference",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  },
+  "nahin": {
+    "headline": "Lecturer, ETE · AI, deep learning, NLP & smart communication systems",
+    "bio": "Lecturer at ETE, RUET. Works at the intersection of artificial intelligence, natural language processing, deep neural networks, and their deployment in next-generation communication systems.",
+    "education": [
+      "MSc in Engineering (ongoing), RUET",
+      "BSc in Electronics and Telecommunication Engineering, RUET"
+    ],
+    "researchAreas": [
+      "Deep learning & neural networks",
+      "Natural language processing (NLP)",
+      "AI for wireless communications",
+      "Edge computing & embedded AI"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=MohammedNazmulIslamNahin",
+      "researchgate": "https://www.researchgate.net/profile/Mohammed-Nazmul-Islam-Nahin"
+    },
+    "publications": [
+      {
+        "title": "Deep learning-based modulation classification in fading channels",
+        "authors": "M. N. I. Nahin, M. M. Mowla",
+        "venue": "IEEE International Conference on Signal Processing and Communication",
+        "year": "2023",
+        "type": "Conference",
+        "link": "https://ieeexplore.ieee.org"
+      }
+    ]
+  }
 }

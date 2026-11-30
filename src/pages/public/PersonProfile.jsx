@@ -46,7 +46,7 @@ export default function PersonProfile() {
       <main className="page"><div className="wrap">
         <h1>Profile not found</h1>
         <p className="lead">This person may not be approved yet, or the link is wrong.</p>
-        <Button to="/people" variant="secondary">← Back to People</Button>
+        <Button to="/people" variant="secondary">← Back to Find people</Button>
       </div></main>
     )
 
@@ -69,7 +69,7 @@ export default function PersonProfile() {
   return (
     <main className="page">
       <div className="wrap profile-wrap">
-        <Link to="/people" className="back-link">← All people</Link>
+        <Link to="/people" className="back-link">← Find people</Link>
         {person.unclaimed && (
           <div className="claim-banner">
             <b>This profile hasn't been claimed yet.</b> Only the name, department and batch from the ETE roster are shown. Are you {person.name.split(' ')[0]}? <Link to="/register">Create your profile</Link> to add a photo, portfolio, publications and your career path.

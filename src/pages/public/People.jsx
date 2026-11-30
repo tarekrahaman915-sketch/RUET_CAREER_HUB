@@ -26,14 +26,33 @@ export default function People() {
     api.get('/people').then((d) => setLive(d.people)).catch(() => setLive([]))
   }, [isSignedIn])
 
-  // Registered members first, then the real RUET faculty/student records (skip
-  // any record whose email/name matches a registered member).
+  // Registered members and real RUET faculty/student records, prioritizing profiles with photos and ETE department
   const source = useMemo(() => {
     const liveList = live || []
     const emails = new Set(liveList.map((p) => (p.email || '').toLowerCase()).filter(Boolean))
     const names = new Set(liveList.map((p) => p.name.toLowerCase()))
     const rest = REAL_PEOPLE.filter((p) => !emails.has((p.email || '').toLowerCase()) && !names.has(p.name.toLowerCase()))
-    return [...liveList, ...rest]
+    const all = [...liveList, ...rest]
+
+    return all.sort((a, b) => {
+      // 1. Prioritize individuals with profile photos
+      const aPhoto = Boolean(a.photoUrl || a.profilePicture?.storedAs)
+      const bPhoto = Boolean(b.photoUrl || b.profilePicture?.storedAs)
+      if (aPhoto && !bPhoto) return -1
+      if (!aPhoto && bPhoto) return 1
+
+      // 2. Prioritize ETE Department
+      const aEte = a.department?.includes('ETE') || a.department?.includes('Electronics')
+      const bEte = b.department?.includes('ETE') || b.department?.includes('Electronics')
+      if (aEte && !bEte) return -1
+      if (!aEte && bEte) return 1
+
+      // 3. Faculty members first
+      if (a.role === 'Faculty' && b.role !== 'Faculty') return -1
+      if (a.role !== 'Faculty' && b.role === 'Faculty') return 1
+
+      return 0
+    })
   }, [live])
 
   const people = useMemo(() => {
@@ -54,9 +73,10 @@ export default function People() {
   return (
     <main className="page">
       <div className="wrap">
-        <h1>People across RUET</h1>
+        <div className="sec-tag">Find people</div>
+        <h1>Find people across RUET</h1>
         <p className="lead">
-          Faculty from the Department of ETE (taken from the official RUET site), ETE students, and members who have joined the platform. Open a profile for portfolio and publications.
+          Connect with faculty members from the Department of ETE and across RUET departments, ETE students, alumni, and verified community members. Click any profile to view full research areas, education, bio, and publications.
         </p>
         {!isSignedIn && (
           <p className="people-signin-hint">
