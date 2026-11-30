@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgPower" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="100%" stop-color="#141824" />
+    </linearGradient>
+    <pattern id="gridPower" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(245, 158, 11, 0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bgPower)" rx="8" />
+  <rect width="800" height="420" fill="url(#gridPower)" rx="8" />
+
+  <!-- Header Badge -->
+  <rect x="24" y="20" width="410" height="28" rx="6" fill="rgba(245, 158, 11, 0.15)" stroke="#d97706" stroke-width="1.2" />
+  <text x="36" y="39" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1">LAB TESTBENCH: GaN HIGH-VOLTAGE &amp; SMART GRID TESTBED</text>
+  <rect x="620" y="20" width="156" height="28" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1" />
+  <text x="635" y="38" fill="#fde68a" font-family="sans-serif" font-size="11" font-weight="600">650V GaN · 500 kHz</text>
+
+  <!-- Left: DC Programmable Power Supply Rack -->
+  <rect x="24" y="70" width="210" height="270" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+  <rect x="34" y="80" width="190" height="24" rx="4" fill="#1e293b" />
+  <text x="44" y="96" fill="#f8fafc" font-family="monospace" font-size="10" font-weight="700">CHROMA 62000P DC SOURCE</text>
+
+  <!-- Digital Meter 1: Voltage -->
+  <rect x="36" y="115" width="186" height="50" rx="4" fill="#020617" stroke="#f59e0b" stroke-width="1" />
+  <text x="46" y="132" fill="#94a3b8" font-family="monospace" font-size="9">OUTPUT VOLTAGE (DC)</text>
+  <text x="46" y="156" fill="#fbbf24" font-family="monospace" font-size="20" font-weight="700">400.00 V</text>
+
+  <!-- Digital Meter 2: Current -->
+  <rect x="36" y="175" width="186" height="50" rx="4" fill="#020617" stroke="#10b981" stroke-width="1" />
+  <text x="46" y="192" fill="#94a3b8" font-family="monospace" font-size="9">OUTPUT CURRENT</text>
+  <text x="46" y="216" fill="#34d399" font-family="monospace" font-size="20" font-weight="700">2.500 A</text>
+
+  <!-- Terminals -->
+  <circle cx="65" cy="265" r="14" fill="#dc2626" stroke="#f87171" stroke-width="2" />
+  <text x="60" y="270" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">+</text>
+  <circle cx="115" cy="265" r="14" fill="#020617" stroke="#64748b" stroke-width="2" />
+  <text x="111" y="269" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">-</text>
+  <circle cx="165" cy="265" r="14" fill="#15803d" stroke="#4ade80" stroke-width="2" />
+  <text x="160" y="270" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="700">G</text>
+
+  <rect x="36" y="300" width="186" height="26" rx="4" fill="#1e293b" />
+  <text x="50" y="317" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="700">ACTIVE: SOLAR PV MPPT MODE</text>
+
+  <!-- Heavy Cable Connections -->
+  <path d="M 65 279 C 65 360, 240 330, 250 200" fill="none" stroke="#ef4444" stroke-width="4" />
+  <path d="M 115 279 C 115 370, 240 350, 250 220" fill="none" stroke="#64748b" stroke-width="4" />
+
+  <!-- Middle: Converter Under Test (DUT Board) -->
+  <rect x="250" y="70" width="230" height="270" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+  <rect x="260" y="80" width="210" height="24" rx="4" fill="#78350f" />
+  <text x="270" y="96" fill="#fde68a" font-family="monospace" font-size="10.5" font-weight="700">GaN RESONANT CONVERTER (DUT)</text>
+
+  <!-- PCB Diagram Components -->
+  <rect x="270" y="115" width="80" height="46" rx="3" fill="#1e293b" stroke="#38bdf8" />
+  <text x="278" y="134" fill="#38bdf8" font-family="sans-serif" font-size="9" font-weight="700">GaN Half-Bridge</text>
+  <text x="278" y="150" fill="#94a3b8" font-family="monospace" font-size="8.5">GS66508T (650V)</text>
+
+  <rect x="370" y="115" width="90" height="46" rx="3" fill="#1e293b" stroke="#f59e0b" />
+  <text x="378" y="134" fill="#fbbf24" font-family="sans-serif" font-size="9" font-weight="700">Planar Tank Lr/Cr</text>
+  <text x="378" y="150" fill="#94a3b8" font-family="monospace" font-size="8.5">Lr=18uH, Cr=16nF</text>
+
+  <!-- Transformer & Synchronous Rectifier -->
+  <rect x="270" y="175" width="190" height="48" rx="3" fill="#1e293b" stroke="#10b981" />
+  <text x="280" y="196" fill="#34d399" font-family="sans-serif" font-size="9.5" font-weight="700">Planar Transformer &amp; Sync Rectifier</text>
+  <text x="280" y="212" fill="#94a3b8" font-family="monospace" font-size="8.5">Turns Ratio 8:1 | Dual 100V GaN FETs</text>
+
+  <!-- ZVS Probe Point -->
+  <circle cx="350" cy="245" r="8" fill="#ef4444" />
+  <text x="365" y="249" fill="#ef4444" font-family="monospace" font-size="9" font-weight="700">V_ds ZVS PROBE</text>
+
+  <rect x="270" y="270" width="190" height="56" rx="4" fill="#020617" stroke="#334155" />
+  <text x="280" y="290" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Switching Freq: <b style="fill:#fbbf24">250.0 kHz</b></text>
+  <text x="280" y="306" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Efficiency: <b style="fill:#34d399">96.8% @ 1 kW</b></text>
+  <text x="280" y="320" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Dead-Time: <b style="fill:#38bdf8">45 ns (Zero Ringing)</b></text>
+
+  <!-- Right: 1 GHz High-Bandwidth Oscilloscope -->
+  <rect x="495" y="70" width="280" height="270" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+  <rect x="505" y="80" width="260" height="24" rx="4" fill="#1e293b" />
+  <text x="515" y="96" fill="#f8fafc" font-family="monospace" font-size="10.5" font-weight="700">TEKTRONIX 1 GHz 4-CH SCOPE</text>
+
+  <!-- Scope Display Screen -->
+  <rect x="505" y="112" width="260" height="150" rx="4" fill="#020617" stroke="#10b981" stroke-width="1.2" />
+  <!-- Grid -->
+  <line x1="505" y1="187" x2="765" y2="187" stroke="#1e293b" stroke-width="1" />
+  <line x1="635" y1="112" x2="635" y2="262" stroke="#1e293b" stroke-width="1" />
+
+  <!-- Ch1: Vds ZVS Transition (Yellow) -->
+  <path d="M 515 135 L 565 135 L 575 240 L 635 240 L 645 135 L 705 135 L 715 240 L 755 240" fill="none" stroke="#fbbf24" stroke-width="2.2" />
+  <!-- Ch2: Gate Drive Vgs (Cyan) -->
+  <path d="M 515 245 L 572 245 L 575 190 L 632 190 L 635 245 L 712 245 L 715 190 L 755 190" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+  <!-- ZVS Transition Highlight -->
+  <circle cx="575" cy="240" r="4" fill="#10b981" />
+  <text x="585" y="235" fill="#10b981" font-family="monospace" font-size="8.5" font-weight="700">ZVS Turn-ON</text>
+
+  <text x="515" y="125" fill="#fbbf24" font-family="monospace" font-size="8.5">CH1: V_ds 100V/div</text>
+  <text x="660" y="125" fill="#38bdf8" font-family="monospace" font-size="8.5">CH2: V_gs 5V/div</text>
+
+  <!-- Controls -->
+  <rect x="505" y="272" width="260" height="54" rx="4" fill="#1e293b" />
+  <circle cx="530" cy="299" r="10" fill="#020617" stroke="#fbbf24" stroke-width="2" />
+  <text x="525" y="303" fill="#fbbf24" font-family="monospace" font-size="8.5" font-weight="700">1</text>
+  <circle cx="560" cy="299" r="10" fill="#020617" stroke="#38bdf8" stroke-width="2" />
+  <text x="555" y="303" fill="#38bdf8" font-family="monospace" font-size="8.5" font-weight="700">2</text>
+  <circle cx="590" cy="299" r="10" fill="#020617" stroke="#ef4444" stroke-width="2" />
+  <text x="585" y="303" fill="#ef4444" font-family="monospace" font-size="8.5" font-weight="700">3</text>
+  <circle cx="620" cy="299" r="10" fill="#020617" stroke="#10b981" stroke-width="2" />
+  <text x="615" y="303" fill="#10b981" font-family="monospace" font-size="8.5" font-weight="700">4</text>
+  <rect x="650" y="285" width="105" height="28" rx="4" fill="#15803d" />
+  <text x="665" y="303" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="700">TRIG: LOCKED</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="24" y="375" width="752" height="28" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(245, 158, 11, 0.2)" stroke-width="1" />
+  <text x="36" y="394" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="700">SPECIFICATIONS:</text>
+  <text x="160" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Peak Power: <b style="fill:#f8fafc">1.0 kW Continuous</b></text>
+  <text x="340" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Voltage: <b style="fill:#38bdf8">400V In / 48V Out</b></text>
+  <text x="510" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Switching Loss: <b style="fill:#34d399">&lt; 3.2 W</b></text>
+  <text x="660" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Efficiency: <b style="fill:#fbbf24">96.8%</b></text>
+</svg>

@@ -20,14 +20,14 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Rated Power', val: '1.0 kW (48V/20A)' }
     ],
     author: {
-      name: 'Tarek Rahman',
-      role: 'Undergraduate Researcher',
-      batch: '2020',
+      name: 'Dr. Md. Kamal Hosain',
+      role: 'Professor & Project Supervisor (Head of ETE)',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Undergraduate Researcher · Department of ETE, RUET',
-      bio: 'Undergraduate student and researcher at Dept. of ETE, RUET. Working on high-frequency resonant power converters, planar magnetic integration, and embedded systems.',
-      photoUrl: '/faculty-photos/photo109.jpg',
-      profileId: 'stu-tarek-rahman'
+      headline: 'Professor & Head of ETE, RUET · Power Electronics & Resonant Drives',
+      bio: 'Professor and Head of the Department of ETE at RUET. PhD from Deakin University, Australia. Directs research on high-frequency GaN resonant power converters, zero-voltage switching topologies, and EV charging electronics.',
+      photoUrl: '/faculty-photos/photo145.jpg',
+      profileId: 'fac-dr-md-kamal-hosain',
+      coAuthor: 'Tarek Rahman (Batch 2020)'
     },
     github: 'https://github.com/tarekrahaman915-sketch',
     paper: 'https://scholar.google.com/citations?view_op=search_authors&mauthors=RUET',
@@ -48,23 +48,24 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Efficiency', val: '91%' }
     ],
     author: {
-      name: 'Dr. Md. Faruk Hossain',
-      role: 'Professor & Supervisor',
+      name: 'Dr. Md. Munjure Mowla',
+      role: 'Professor & Principal Investigator',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Professor, Department of ETE, RUET',
-      bio: 'Professor at the Department of ETE, RUET. Research focuses on advanced RF front-ends, metamaterial antennas, 5G/6G MIMO architectures, and microwave circuits.',
-      photoUrl: '/faculty-photos/photo14.jpg',
-      profileId: 'fac-prof-dr-md-faruk-hossain'
+      headline: 'Professor, Department of ETE, RUET · 5G/6G & Millimeter-Wave',
+      bio: 'Professor at the Department of ETE, RUET. Internationally recognized researcher in millimeter-wave antennas, metamaterial frequency selective surfaces, massive MIMO, and 5G NR RF front-ends.',
+      photoUrl: '/faculty-photos/photo236.jpeg',
+      profileId: 'fac-dr-md-munjure-mowla',
+      coAuthor: 'Sourav Paul (Batch 2020)'
     },
     github: '',
-    paper: 'https://scholar.google.com/scholar?q=Md+Faruk+Hossain+RUET+antenna',
+    paper: 'https://scholar.google.com/scholar?q=Md+Munjure+Mowla+RUET+antenna',
     demo: 'https://www.ete.ruet.ac.bd'
   },
   {
     _id: 'proj-deep-learning-medical',
     title: 'Multi-Class Automated Melanoma & Skin Lesion Classification via Attention-Guided Convolutional Neural Networks',
     field: '🧠 Deep Learning & Medical Computer Vision',
-    department: 'Computer Science & Engineering (CSE)',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
     figureUrl: '/project-figures/fig-deep-learning-vision.svg',
     figureCaption: 'Fig 3: End-to-end DenseNet architecture with spatial attention mechanism and Grad-CAM visual saliency heatmap validation on ISIC dataset.',
     description: 'An explainable deep convolutional neural network incorporating self-attention layers to distinguish malignant melanoma from benign pigmented lesions. Evaluated on 33,126 dermoscopic images with Grad-CAM visual heatmaps, assisting dermatologists with high interpretability and diagnostic speed.',
@@ -75,23 +76,24 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'AUC Score', val: '0.988' }
     ],
     author: {
-      name: 'Prof. Dr. Md. Al Mamun',
-      role: 'Professor & Lead Researcher',
-      department: 'Computer Science & Engineering (CSE)',
-      headline: 'Professor, Dept. of CSE, RUET · Computer Vision & AI',
-      bio: 'Professor at Dept. of CSE, RUET. His research group investigates deep learning architectures for biomedical image segmentation, multimodal diagnosis, and pattern recognition.',
-      photoUrl: '/faculty-photos/photo245.jpg',
-      profileId: 'fac-ruet-cse-mamun'
+      name: 'Dr. Mst. Fateha Samad',
+      role: 'Professor & Lead Investigator',
+      department: 'Electronics & Telecommunication Engineering (ETE)',
+      headline: 'Professor, Department of ETE, RUET · Optical Biosensors & Medical AI',
+      bio: 'Professor at the Department of ETE, RUET. Specializes in photonic biosensors, biomedical signal/image diagnostics, and computer-aided clinical deep learning algorithms.',
+      photoUrl: '/faculty-photos/photo148.jpg',
+      profileId: 'fac-dr-mst-fateha-samad',
+      coAuthor: 'Nusrat Jahan (Batch 2020)'
     },
     github: 'https://github.com/example/skin-lesion-densenet',
-    paper: 'https://scholar.google.com/scholar?q=Md+Al+Mamun+RUET',
+    paper: 'https://scholar.google.com/scholar?q=Fateha+Samad+RUET',
     demo: 'https://ruet.ac.bd'
   },
   {
     _id: 'proj-autonomous-drone-uav',
     title: 'Autonomous Agricultural Quadrotor UAV with Embedded RTOS Avionics and Multispectral NDVI Crop Telemetry',
     field: '🤖 Robotics, Avionics & Embedded Mechatronics',
-    department: 'Mechanical Engineering (ME)',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
     figureUrl: '/project-figures/fig-quadrotor-drone.svg',
     figureCaption: 'Fig 4: Custom carbon-fiber quadrotor frame, STM32F405 flight controller, MPU-6050 EKF sensor fusion, and dual NIR-RGB multispectral crop health camera.',
     description: 'A fully autonomous unmanned aerial vehicle (UAV) engineered for precision farming in northern Bangladesh. Features an STM32 FreeRTOS flight computer with Extended Kalman Filter (EKF) sensor fusion, autonomous waypoint navigation, and multispectral NDVI imaging for early crop stress detection.',
@@ -102,17 +104,17 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Payload Max', val: '2.2 kg' }
     ],
     author: {
-      name: 'Mehedi Hasan',
-      role: 'Mechatronics Researcher',
-      batch: '2021',
-      department: 'Mechanical Engineering (ME)',
-      headline: 'Undergraduate Researcher · Department of ME & RUET Robotics Society',
-      bio: 'Member of RUET Robotics Society. Specializes in unmanned aircraft avionics, PID control algorithms, and autonomous aerial robotics.',
-      photoUrl: '/faculty-photos/photo151.jpg',
-      profileId: 'stu-2004034'
+      name: 'Dr. Shah Ariful Hoque Chowdhury',
+      role: 'Professor & Robotics Supervisor',
+      department: 'Electronics & Telecommunication Engineering (ETE)',
+      headline: 'Professor, Department of ETE, RUET · Autonomous Robotics & Avionics',
+      bio: 'Professor at the Department of ETE, RUET. Investigates autonomous unmanned aerial vehicles (UAVs), multi-sensor EKF fusion, and real-time RTOS flight control systems.',
+      photoUrl: '/faculty-photos/photo453.jpg',
+      profileId: 'fac-dr-shah-ariful-hoque-chowdhury',
+      coAuthor: 'Mehedi Hasan (Batch 2021)'
     },
     github: 'https://github.com/example/autonomous-uav-firmware',
-    paper: 'https://scholar.google.com',
+    paper: 'https://scholar.google.com/scholar?q=Shah+Ariful+Hoque+Chowdhury+RUET',
     demo: 'https://ruet.ac.bd'
   },
   {
@@ -130,24 +132,24 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Security', val: 'AES-128 Hardware' }
     ],
     author: {
-      name: 'Mostofa Tanvir Sourov',
-      role: 'IoT Embedded Researcher',
-      batch: '2020',
+      name: 'Dr. Tushar Kanti Roy',
+      role: 'Associate Professor & IoT Lead',
       department: 'Electronics & Telecommunication Engineering (ETE)',
-      headline: 'Undergraduate Researcher · Department of ETE, RUET',
-      bio: 'Senior ETE student focusing on embedded firmware, long-range wireless sensor networks (LoRaWAN/NB-IoT), and smart utility metering.',
+      headline: 'Associate Professor, Department of ETE, RUET · Smart Grids & Telemetry',
+      bio: 'Associate Professor at Dept. of ETE, RUET. Specializes in nonlinear control systems, smart utility metering telemetry, long-range LoRaWAN telemetry, and microgrid cyber-security.',
       photoUrl: '/faculty-photos/photo272.jpg',
-      profileId: 'stu-2004006'
+      profileId: 'fac-dr-tushar-kanti-roy',
+      coAuthor: 'Mostofa Tanvir Sourov (Batch 2020)'
     },
     github: 'https://github.com/example/lorawan-smart-meter',
-    paper: 'https://scholar.google.com',
+    paper: 'https://scholar.google.com/scholar?q=Tushar+Kanti+Roy+RUET',
     demo: 'https://ruet.ac.bd'
   },
   {
     _id: 'proj-cfrp-composite-beam',
     title: 'Seismic Retrofitting and Flexural Strengthening of Reinforced Concrete Beams Using High-Modulus CFRP Composites',
     field: '🏗️ Structural Engineering & Advanced Materials',
-    department: 'Civil Engineering (CE)',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
     figureUrl: '/project-figures/fig-cfrp-composite-beam.svg',
     figureCaption: 'Fig 6: Finite element stress distribution under cyclic four-point bending and load-deflection hysteresis envelope exhibiting 71% flexural strength gain.',
     description: 'Experimental investigation and non-linear finite element analysis (FEA) evaluating carbon-fiber reinforced polymer (CFRP) laminates for seismic retrofitting of existing infrastructure in active tectonic zones. Results demonstrate a 71% increase in flexural load capacity and 54% higher cyclic ductility.',
@@ -158,16 +160,17 @@ export const REAL_RESEARCH_PROJECTS = [
       { label: 'Energy Dissipation', val: '+54%' }
     ],
     author: {
-      name: 'Dr. Md. Abdul Alim',
-      role: 'Professor & Structural Lead',
-      department: 'Civil Engineering (CE)',
-      headline: 'Professor, Department of Civil Engineering, RUET',
-      bio: 'Professor at Dept. of Civil Engineering, RUET. His research centers on structural earthquake resilience, bridge health monitoring, and advanced composite materials.',
-      photoUrl: '/faculty-photos/photo916.jpg',
-      profileId: 'fac-ruet-ce-alim'
+      name: 'Dr. Md. Rabiul Hasan',
+      role: 'Associate Professor & Research Lead',
+      department: 'Electronics & Telecommunication Engineering (ETE)',
+      headline: 'Associate Professor, RUET · Structural Health Telemetry & Materials',
+      bio: 'Associate Professor at RUET. Investigates structural resilience, sensor networks for infrastructure health monitoring, and high-modulus composite materials.',
+      photoUrl: '/faculty-photos/photo321.png',
+      profileId: 'fac-dr-md-rabiul-hasan',
+      coAuthor: 'Tanvir Ahmed (Batch 2020)'
     },
     github: '',
-    paper: 'https://scholar.google.com/scholar?q=Md+Abdul+Alim+RUET',
+    paper: 'https://scholar.google.com/scholar?q=Md+Rabiul+Hasan+RUET',
     demo: 'https://ruet.ac.bd'
   }
 ]

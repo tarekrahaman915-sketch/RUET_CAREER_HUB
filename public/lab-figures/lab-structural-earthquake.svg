@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgStruct" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060912" />
+      <stop offset="100%" stop-color="#0e1424" />
+    </linearGradient>
+    <pattern id="gridStruct" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(244, 63, 94, 0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bgStruct)" rx="8" />
+  <rect width="800" height="420" fill="url(#gridStruct)" rx="8" />
+
+  <!-- Header Badge -->
+  <rect x="24" y="20" width="450" height="28" rx="6" fill="rgba(244, 63, 94, 0.15)" stroke="#e11d48" stroke-width="1.2" />
+  <text x="36" y="39" fill="#fb7185" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1">LAB TESTBED: 500 kN CYCLIC ACTUATOR &amp; SHAKE TABLE RIG</text>
+  <rect x="620" y="20" width="156" height="28" rx="6" fill="rgba(244, 63, 94, 0.1)" stroke="rgba(244, 63, 94, 0.3)" stroke-width="1" />
+  <text x="635" y="38" fill="#fda4af" font-family="sans-serif" font-size="11" font-weight="600">500 kN · ±150 mm</text>
+
+  <!-- Left: Hydraulic Reaction Frame & Cyclic Actuator -->
+  <rect x="24" y="70" width="460" height="270" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+  <rect x="34" y="80" width="440" height="24" rx="4" fill="#1e293b" />
+  <text x="44" y="96" fill="#f8fafc" font-family="monospace" font-size="10.5" font-weight="700">HEAVY STRUCTURAL REACTION FRAME (FOUR-POINT BENDING)</text>
+
+  <!-- Frame Drawing -->
+  <!-- Vertical Steel Columns -->
+  <rect x="50" y="115" width="24" height="180" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <rect x="426" y="115" width="24" height="180" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <!-- Top Crosshead Beam -->
+  <rect x="40" y="115" width="420" height="28" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+  <text x="210" y="133" fill="#cbd5e1" font-family="monospace" font-size="10" font-weight="700">RIGID CROSSHEAD</text>
+
+  <!-- Hydraulic Servo Actuator in center -->
+  <rect x="230" y="143" width="40" height="50" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" />
+  <rect x="245" y="193" width="10" height="25" fill="#94a3b8" />
+  <!-- Spreader Beam -->
+  <rect x="180" y="218" width="140" height="12" rx="2" fill="#e11d48" stroke="#fb7185" stroke-width="1" />
+  <!-- Two point load rollers -->
+  <circle cx="210" cy="235" r="5" fill="#f59e0b" />
+  <circle cx="290" cy="235" r="5" fill="#f59e0b" />
+
+  <!-- Reinforced Concrete Beam Specimen under test -->
+  <rect x="90" y="240" width="320" height="32" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1.5" />
+  <!-- CFRP wrap layer (black with texture) -->
+  <rect x="140" y="266" width="220" height="6" fill="#020617" stroke="#38bdf8" stroke-width="1" />
+  <text x="175" y="260" fill="#f8fafc" font-family="sans-serif" font-size="9" font-weight="700">RC BEAM SPECIMEN (CFRP WRAPPED)</text>
+
+  <!-- Support Rollers (Pin & Roller) -->
+  <polygon points="110,272 100,290 120,290" fill="#64748b" />
+  <circle cx="390" cy="281" r="9" fill="#64748b" />
+
+  <!-- Sensor Indicators -->
+  <line x1="250" y1="272" x2="250" y2="305" stroke="#10b981" stroke-width="2" stroke-dasharray="2 2" />
+  <text x="220" y="320" fill="#10b981" font-family="monospace" font-size="8.5" font-weight="700">LVDT Deflection</text>
+
+  <!-- Right: Hysteresis Loop & Energy Dissipation Screen -->
+  <rect x="500" y="70" width="276" height="270" rx="8" fill="#0f172a" stroke="#e11d48" stroke-width="2" />
+  <rect x="510" y="80" width="256" height="24" rx="4" fill="#4c0519" />
+  <text x="520" y="96" fill="#fda4af" font-family="monospace" font-size="10" font-weight="700">CYCLIC LOAD-DEFLECTION HYSTERESIS</text>
+
+  <!-- Screen -->
+  <rect x="510" y="112" width="256" height="160" rx="4" fill="#020617" stroke="#e11d48" stroke-width="1.2" />
+  <!-- Grid -->
+  <line x1="510" y1="192" x2="766" y2="192" stroke="#1e293b" stroke-width="1" />
+  <line x1="638" y1="112" x2="638" y2="272" stroke="#1e293b" stroke-width="1" />
+  <text x="515" y="125" fill="#fb7185" font-family="monospace" font-size="8.5">+Load (kN)</text>
+  <text x="705" y="205" fill="#fb7185" font-family="monospace" font-size="8.5">+Disp (mm)</text>
+
+  <!-- Hysteresis Loops -->
+  <!-- Inner Loop -->
+  <path d="M 610 200 C 625 170, 645 160, 655 175 C 665 190, 645 220, 630 220 C 615 220, 600 215, 610 200 Z" fill="none" stroke="#f59e0b" stroke-width="1.5" />
+  <!-- Outer Loop Peak -->
+  <path d="M 580 225 C 600 150, 650 125, 680 145 C 700 165, 670 250, 635 258 C 600 265, 560 250, 580 225 Z" fill="rgba(244, 63, 94, 0.15)" stroke="#fb7185" stroke-width="2.2" />
+
+  <text x="520" y="290" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Peak Load P_max: <b style="fill:#fb7185">342 kN (+71%)</b></text>
+  <text x="520" y="306" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Ductility Index (μ): <b style="fill:#38bdf8">4.85 (High Cyclic Energy)</b></text>
+  <text x="520" y="322" fill="#f8fafc" font-family="sans-serif" font-size="9.5">Failure Mode: <b style="fill:#34d399">CFRP Rupture (No Debonding)</b></text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="24" y="375" width="752" height="28" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(244, 63, 94, 0.2)" stroke-width="1" />
+  <text x="36" y="394" fill="#fb7185" font-family="monospace" font-size="11" font-weight="700">TEST STANDARDS:</text>
+  <text x="175" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Standard: <b style="fill:#f8fafc">ACI 440.2R / ASTM D3039</b></text>
+  <text x="410" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Actuator Velocity: <b style="fill:#38bdf8">1.5 mm/s</b></text>
+  <text x="610" y="394" fill="#94a3b8" font-family="sans-serif" font-size="11">Acquisition: <b style="fill:#fbbf24">100 Hz LabVIEW</b></text>
+</svg>

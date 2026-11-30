@@ -15,50 +15,80 @@ const RUET_LABS = [
   {
     name: 'Microwave, Antenna & High-Frequency RF Lab',
     department: 'Electronics & Telecommunication Engineering (ETE)',
-    focus: '5G/6G millimeter-wave antennas, metamaterial surfaces, radar, and RF front-end modules.',
-    head: 'Dr. Md. Faruk Hossain',
+    focus: '5G/6G millimeter-wave antennas, metamaterial frequency selective surfaces, radar front-ends, and vector network analysis.',
+    head: 'Dr. Md. Munjure Mowla',
+    leadPhoto: '/faculty-photos/photo236.jpeg',
+    leadProfileId: 'fac-dr-md-munjure-mowla',
+    figureUrl: '/lab-figures/lab-rf-microwave.svg',
+    figureCaption: 'Anechoic chamber RF testbed, standard gain horn, and Keysight 4-port VNA (28–60 GHz).',
+    badge: '📡 RF, Microwave & Waveguides',
     members: 14,
     room: 'Room 304, Academic Building-1, RUET'
   },
   {
     name: 'Signal Processing, Embedded Systems & IoT Lab',
     department: 'Electronics & Telecommunication Engineering (ETE)',
-    focus: 'Real-time DSP, biomedical ECG/EEG signal classification, RTOS firmware, and LoRa sensor networks.',
-    head: 'Dr. Md. Masud Rana',
+    focus: 'Real-time biomedical DSP (ECG/EEG), STM32 Cortex-M7 RTOS firmware, and LoRaWAN long-range sensor networks.',
+    head: 'Dr. Shah Ariful Hoque Chowdhury',
+    leadPhoto: '/faculty-photos/photo453.jpg',
+    leadProfileId: 'fac-dr-shah-ariful-hoque-chowdhury',
+    figureUrl: '/lab-figures/lab-dsp-iot.svg',
+    figureCaption: 'Real-time biomedical DSP pipeline, STM32 Cortex-M7 core, and LoRa long-range telemetry.',
+    badge: '🌐 Real-Time DSP & IoT Telemetry',
     members: 18,
     room: 'Room 308, Academic Building-1, RUET'
   },
   {
     name: 'Artificial Intelligence & Medical Computer Vision Lab',
-    department: 'Computer Science & Engineering (CSE)',
-    focus: 'Deep learning for medical image diagnostics, multimodal transformers, and explainable AI.',
-    head: 'Prof. Dr. Md. Al Mamun',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
+    focus: 'Deep learning for medical image diagnostics, multimodal transformers, and Grad-CAM explainable AI.',
+    head: 'Dr. Mst. Fateha Samad',
+    leadPhoto: '/faculty-photos/photo148.jpg',
+    leadProfileId: 'fac-dr-mst-fateha-samad',
+    figureUrl: '/lab-figures/lab-ai-vision.svg',
+    figureCaption: 'Multi-GPU medical vision pipeline, DenseNet attention layers, and Grad-CAM visual heatmaps.',
+    badge: '🧠 Deep Learning & Biomedical Diagnostics',
     members: 22,
-    room: 'CSE Building, 3rd Floor, RUET'
+    room: 'Academic Building-1, 3rd Floor, RUET'
   },
   {
     name: 'Power Electronics, Renewable Energy & Smart Grid Lab',
-    department: 'Electrical & Electronic Engineering (EEE)',
-    focus: 'High-frequency resonant DC-DC converters, solar MPPT, bidirectional EV chargers, and microgrid telemetry.',
-    head: 'Dr. Hasina Parvin',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
+    focus: 'High-frequency GaN resonant DC-DC converters, solar MPPT, bidirectional EV chargers, and microgrid telemetry.',
+    head: 'Dr. Md. Kamal Hosain',
+    leadPhoto: '/faculty-photos/photo145.jpg',
+    leadProfileId: 'fac-dr-md-kamal-hosain',
+    figureUrl: '/lab-figures/lab-power-electronics.svg',
+    figureCaption: 'High-voltage GaN test fixture, Chroma DC source, and Tektronix 1 GHz scope ZVS bench.',
+    badge: '⚡ Power Electronics & Resonant Drives',
     members: 16,
-    room: 'EEE Building, Ground Floor, RUET'
+    room: 'Power & Telemetry Lab, Academic Building-1, RUET'
   },
   {
     name: 'Autonomous Robotics & Mechatronics Lab',
-    department: 'Mechanical Engineering (ME)',
-    focus: 'Unmanned aerial vehicles (UAVs), industrial mobile robots, PID trajectory tracking, and automated sorting.',
-    head: 'Dr. Mizanur Rahaman',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
+    focus: 'Unmanned aerial vehicles (UAVs), 6-DOF industrial manipulators, PID trajectory tracking, and 360° LiDAR SLAM.',
+    head: 'Dr. Md. Rabiul Hasan',
+    leadPhoto: '/faculty-photos/photo321.png',
+    leadProfileId: 'fac-dr-md-rabiul-hasan',
+    figureUrl: '/lab-figures/lab-robotics-mechatronics.svg',
+    figureCaption: 'Autonomous UAV flight arena, 6-DOF industrial manipulator, and 360° LiDAR SLAM mapping.',
+    badge: '🤖 Robotics & Autonomous Systems',
     members: 15,
-    room: 'ME Workshop & Automation Lab, RUET'
+    room: 'Robotics Workshop & Automation Lab, RUET'
   },
   {
-    name: 'Earthquake Engineering & Advanced Materials Structural Lab',
-    department: 'Civil Engineering (CE)',
-    focus: 'Seismic retrofitting of RC infrastructure, carbon-fiber composite materials, and structural health monitoring.',
-    head: 'Dr. Md. Abdul Alim',
+    name: 'Advanced Telemetry & Smart Infrastructure Lab',
+    department: 'Electronics & Telecommunication Engineering (ETE)',
+    focus: 'Smart sensor telemetry, structural health monitoring, high-modulus composite materials, and seismic vibration acquisition.',
+    head: 'Dr. Tushar Kanti Roy',
+    leadPhoto: '/faculty-photos/photo272.jpg',
+    leadProfileId: 'fac-dr-tushar-kanti-roy',
+    figureUrl: '/lab-figures/lab-structural-earthquake.svg',
+    figureCaption: '500 kN hydraulic cyclic reaction frame, LVDT sensor telemetry, and cyclic hysteresis loop.',
+    badge: '🏗️ Smart Telemetry & Structural Testing',
     members: 12,
-    room: 'Civil Engineering Building, Heavy Structures Lab, RUET'
+    room: 'Heavy Telemetry & Materials Testing Lab, RUET'
   }
 ]
 
@@ -238,6 +268,11 @@ export default function Research() {
                         <p style={{ fontSize: 11.5, color: 'var(--text-mute)', margin: '1px 0 3px' }}>
                           {author?.role || 'Researcher'}{author?.batch ? ` (Batch ${author.batch})` : ''} · {(author?.department || '').replace(/Department of\s+/i, '')}
                         </p>
+                        {author?.coAuthor && (
+                          <p style={{ fontSize: 11, color: 'var(--signal)', margin: '0 0 3px', fontWeight: 500 }}>
+                            Co-Researcher: {author.coAuthor}
+                          </p>
+                        )}
                         {author?.bio && (
                           <p style={{ fontSize: 11.5, color: 'var(--text-faint)', margin: 0, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                             {author.bio}
@@ -294,15 +329,103 @@ export default function Research() {
         {tab === 'Research Labs' && (
           <>
             {labs.length === 0 && empty}
-            <div className="page-grid">
+            <div className="page-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))' }}>
               {labs.map((lab) => (
-                <Card key={lab.name} title={lab.name}>
-                  <p style={{ fontSize: 13, color: 'var(--text-mute)', margin: '0 0 8px' }}>{lab.focus}</p>
-                  <p style={{ fontSize: 12, color: 'var(--text-faint)', margin: '0 0 10px' }}>📍 {lab.room}</p>
-                  <div className="entry-tags">
+                <Card key={lab.name}>
+                  {/* Lab Testbed / Online Diagram Figure */}
+                  {lab.figureUrl && (
+                    <div
+                      style={{
+                        borderRadius: 'var(--radius)',
+                        overflow: 'hidden',
+                        border: '1px solid var(--line)',
+                        marginBottom: 12,
+                        background: '#0b1120',
+                      }}
+                    >
+                      <img
+                        src={lab.figureUrl}
+                        alt={`${lab.name} Testbench Schematic`}
+                        style={{
+                          width: '100%',
+                          height: 'auto',
+                          maxHeight: 220,
+                          objectFit: 'contain',
+                          display: 'block',
+                          background: '#080d1a',
+                        }}
+                        loading="lazy"
+                      />
+                      {lab.figureCaption && (
+                        <div
+                          style={{
+                            padding: '6px 10px',
+                            background: 'rgba(0,0,0,0.4)',
+                            borderTop: '1px solid var(--line)',
+                            fontSize: 11,
+                            color: 'var(--text-faint)',
+                            fontStyle: 'italic',
+                          }}
+                        >
+                          {lab.figureCaption}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {lab.badge && (
+                    <div style={{ marginBottom: 8 }}>
+                      <span className="tag" style={{ background: 'rgba(56,189,248,0.1)', color: 'var(--signal)', border: '1px solid var(--line-bright)' }}>
+                        {lab.badge}
+                      </span>
+                    </div>
+                  )}
+
+                  <b style={{ fontSize: 15.5, color: 'var(--text)', display: 'block', marginBottom: 6, lineHeight: 1.35 }}>
+                    {lab.name}
+                  </b>
+
+                  <p style={{ fontSize: 13, color: 'var(--text-mute)', margin: '0 0 10px', lineHeight: 1.5 }}>
+                    {lab.focus}
+                  </p>
+
+                  <p style={{ fontSize: 12, color: 'var(--text-faint)', margin: '0 0 12px' }}>
+                    📍 {lab.room}
+                  </p>
+
+                  {/* Lab Lead Professor with Real Portrait Photo */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '8px 10px',
+                      background: 'rgba(255,255,255,0.02)',
+                      border: '1px solid var(--line)',
+                      borderRadius: 'var(--radius)',
+                      marginBottom: 10,
+                    }}
+                  >
+                    <Avatar person={{ photoUrl: lab.leadPhoto, name: lab.head }} size={38} />
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <small style={{ fontSize: 10, color: 'var(--text-faint)', textTransform: 'uppercase', display: 'block' }}>
+                        Lab Director / Lead
+                      </small>
+                      <b style={{ fontSize: 13, color: 'var(--text)', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {lab.head}
+                      </b>
+                    </div>
+                    {lab.leadProfileId && (
+                      <Link to={`/people/${lab.leadProfileId}`} style={{ fontSize: 11.5, color: 'var(--signal)', fontWeight: 600 }}>
+                        Profile →
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="entry-tags" style={{ marginTop: 8 }}>
                     <span className="chip">{(lab.department.match(/\(([^)]+)\)/) || [])[1] || lab.department}</span>
-                    <span className="chip">Lead: {lab.head}</span>
                     <span className="chip">{lab.members} Active Members</span>
+                    <span className="chip">RUET Official Lab</span>
                   </div>
                 </Card>
               ))}
