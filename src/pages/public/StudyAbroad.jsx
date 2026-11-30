@@ -22,6 +22,41 @@ const EMPTY_FORM = {
   deadline: '', fields: '', eligibility: '', description: '', link: '',
 }
 
+export function resolveScholarshipFigure(s) {
+  if (s?.figureUrl) return s.figureUrl
+  const title = (s?.title || '').toLowerCase()
+  const country = s?.country || ''
+
+  if (title.includes('chevening')) return '/study-abroad-figures/chevening-uk.svg'
+  if (title.includes('daad') && title.includes('research')) return '/study-abroad-figures/daad-research.svg'
+  if (title.includes('daad')) return '/study-abroad-figures/daad-germany.svg'
+  if (title.includes('mext')) return '/study-abroad-figures/mext-japan.svg'
+  if (title.includes('korea') || title.includes('gks')) return '/study-abroad-figures/gks-korea.svg'
+  if (title.includes('swed')) return '/study-abroad-figures/swedish-institute.svg'
+  if (title.includes('hungaricum') || country === 'Hungary') return '/study-abroad-figures/stipendium-hungaricum.svg'
+  if (title.includes('türkiye') || title.includes('turkey') || country === 'Türkiye') return '/study-abroad-figures/turkiye-burslari.svg'
+  if (title.includes('chinese') || title.includes('csc') || country === 'China') return '/study-abroad-figures/csc-china.svg'
+  if (title.includes('australia') || country === 'Australia') return '/study-abroad-figures/australia-awards.svg'
+  if (title.includes('erasmus') || country === 'Europe') return '/study-abroad-figures/erasmus-mundus.svg'
+  if (title.includes('commonwealth')) return '/study-abroad-figures/commonwealth-uk.svg'
+
+  const map = {
+    'United Kingdom': '/study-abroad-figures/chevening-uk.svg',
+    Germany: '/study-abroad-figures/daad-germany.svg',
+    Japan: '/study-abroad-figures/mext-japan.svg',
+    'South Korea': '/study-abroad-figures/gks-korea.svg',
+    Sweden: '/study-abroad-figures/swedish-institute.svg',
+    Hungary: '/study-abroad-figures/stipendium-hungaricum.svg',
+    Türkiye: '/study-abroad-figures/turkiye-burslari.svg',
+    China: '/study-abroad-figures/csc-china.svg',
+    Australia: '/study-abroad-figures/australia-awards.svg',
+    Europe: '/study-abroad-figures/erasmus-mundus.svg',
+    'United States': '/study-abroad-figures/commonwealth-uk.svg',
+    Canada: '/study-abroad-figures/commonwealth-uk.svg',
+  }
+  return map[country] || '/study-abroad-figures/chevening-uk.svg'
+}
+
 function DeadlineLabel({ deadline }) {
   const d = daysLeft(deadline)
   if (d === null) return <span className="sch-deadline">No deadline listed</span>
@@ -60,14 +95,12 @@ export default function StudyAbroad() {
     api
       .get('/scholarships')
       .then((data) => {
-        if (data.scholarships?.length) setItems(data.scholarships)
-        else {
-          setItems(SAMPLE_SCHOLARSHIPS)
-          setUsingSample(true)
-        }
+        const raw = data.scholarships?.length ? data.scholarships : SAMPLE_SCHOLARSHIPS
+        setItems(raw.map((item) => ({ ...item, figureUrl: resolveScholarshipFigure(item) })))
+        if (!data.scholarships?.length) setUsingSample(true)
       })
       .catch(() => {
-        setItems(SAMPLE_SCHOLARSHIPS)
+        setItems(SAMPLE_SCHOLARSHIPS.map((item) => ({ ...item, figureUrl: resolveScholarshipFigure(item) })))
         setUsingSample(true)
       })
       .finally(() => setLoading(false))
@@ -233,9 +266,10 @@ export default function StudyAbroad() {
         <div className="sch-grid">
           {filtered.map((s) => {
             const tr = tracker[s._id]
+            const figure = resolveScholarshipFigure(s)
             return (
               <article className="sch-card" key={s._id}>
-                {s.figureUrl && (
+                {figure && (
                   <div
                     style={{
                       borderRadius: 'var(--radius)',
@@ -246,7 +280,7 @@ export default function StudyAbroad() {
                     }}
                   >
                     <img
-                      src={s.figureUrl}
+                      src={figure}
                       alt={`${s.title} Official Portal Figure`}
                       style={{
                         width: '100%',
@@ -305,7 +339,7 @@ export default function StudyAbroad() {
       <Modal isOpen={Boolean(selected)} onClose={closeDetails} title={selected?.title} wide>
         {selected && (
           <div className="sch-detail">
-            {selected.figureUrl && (
+            {resolveScholarshipFigure(selected) && (
               <div
                 style={{
                   borderRadius: 'var(--radius)',
@@ -316,7 +350,7 @@ export default function StudyAbroad() {
                 }}
               >
                 <img
-                  src={selected.figureUrl}
+                  src={resolveScholarshipFigure(selected)}
                   alt={selected.title}
                   style={{ width: '100%', height: 'auto', maxHeight: 200, objectFit: 'contain', display: 'block' }}
                 />

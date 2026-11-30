@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { useStudent } from '../../context/StudentContext.jsx'
 import Avatar from '../../components/ui/Avatar.jsx'
 import Button from '../../components/ui/Button.jsx'
-import { fileUrl } from '../../services/apiClient.js'
 
 export default function CVGenerator() {
   const { user, projects } = useStudent()
@@ -30,26 +29,35 @@ export default function CVGenerator() {
   }
 
   const p = user.studentProfile || {}
-  const name = user.name || 'RUET Engineering Student'
-  const email = user.email || ''
-  const department = user.department || 'Engineering'
+  const name = String(user.name || 'RUET Engineering Student')
+  const email = String(user.email || '')
+  const department = String(user.department || 'Engineering')
   const batch = p.batch ? `Batch ${p.batch}` : ''
   const semester = p.semester ? `${p.semester} Semester` : ''
   const gpa = p.gpa ? `CGPA: ${p.gpa} / 4.00` : ''
   const studentId = p.studentId ? `ID: ${p.studentId}` : ''
-  const phone = customPhone || user.contactLinks?.phone || '+880 1700-000000'
-  const linkedin = user.contactLinks?.linkedin || 'linkedin.com/in/ruet-student'
-  const github = user.contactLinks?.github || 'github.com/ruet-engineer'
-  const headline = customTitle || user.headline || `Undergraduate Student · ${department}, RUET`
-  const summary = customSummary || user.bio || p.careerInterest || p.researchInterest ||
-    'Dedicated engineering student at Rajshahi University of Engineering & Technology (RUET) with rigorous analytical training, laboratory testbed expertise, and strong problem-solving skills in modern hardware and software systems.'
+  const phone = customPhone || (typeof user.contactLinks?.phone === 'string' ? user.contactLinks.phone : '') || '+880 1700-000000'
+  const linkedinRaw = (typeof user.contactLinks?.linkedin === 'string' ? user.contactLinks.linkedin : '') ||
+    (typeof p.portfolio?.linkedin === 'string' ? p.portfolio.linkedin : '') || 'linkedin.com/in/ruet-student'
+  const githubRaw = (typeof user.contactLinks?.github === 'string' ? user.contactLinks.github : '') ||
+    (typeof p.portfolio?.github === 'string' ? p.portfolio.github : '') || 'github.com/ruet-engineer'
 
-  const skills = p.skills || ['Embedded Systems', 'Digital Signal Processing', 'PCB Design', 'Circuit Analysis', 'Telemetry']
-  const languages = p.languages || ['C/C++', 'Python', 'MATLAB', 'Verilog HDL']
-  const publications = user.publications || []
-  const certifications = p.certifications || [
-    { title: 'Advanced Embedded Systems & RTOS Design', issuer: 'RUET Career HUB Academy', year: '2026' }
-  ]
+  const headline = customTitle || String(user.headline || `Undergraduate Student · ${department}, RUET`)
+  const summary = customSummary || String(user.bio || p.careerInterest || p.researchInterest ||
+    'Dedicated engineering student at Rajshahi University of Engineering & Technology (RUET) with rigorous analytical training, laboratory testbed expertise, and strong problem-solving skills in modern hardware and software systems.')
+
+  const skills = Array.isArray(p.skills) && p.skills.length > 0
+    ? p.skills.map((s) => (typeof s === 'string' ? s : s?.name || String(s)))
+    : ['Embedded Systems', 'Digital Signal Processing', 'PCB Design', 'Circuit Analysis', 'Telemetry']
+
+  const languages = Array.isArray(p.languages) && p.languages.length > 0
+    ? p.languages.map((l) => (typeof l === 'string' ? l : l?.name || String(l)))
+    : ['C/C++', 'Python', 'MATLAB', 'Verilog HDL']
+
+  const publications = Array.isArray(user.publications) ? user.publications : []
+  const certifications = Array.isArray(p.certifications) && p.certifications.length > 0
+    ? p.certifications
+    : [{ name: 'Advanced Embedded Systems & RTOS Design', issuer: 'RUET Career HUB Academy', year: '2026' }]
 
   const handlePrint = () => {
     window.print()
@@ -208,11 +216,11 @@ export default function CVGenerator() {
                 lineHeight: 1.4,
               }}
             >
-              <span>📧 {email}</span>
-              <span>📱 {phone}</span>
+              {email && <span>📧 {email}</span>}
+              {phone && <span>📱 {phone}</span>}
               <span>📍 Rajshahi, Bangladesh</span>
-              {linkedin && <span>🔗 {linkedin.replace(/^https?:\/\//, '')}</span>}
-              {github && <span>💻 {github.replace(/^https?:\/\//, '')}</span>}
+              {linkedinRaw && <span>🔗 {linkedinRaw.replace(/^https?:\/\//, '')}</span>}
+              {githubRaw && <span>💻 {githubRaw.replace(/^https?:\/\//, '')}</span>}
             </div>
           </div>
 
@@ -276,7 +284,7 @@ export default function CVGenerator() {
                 Rajshahi University of Engineering &amp; Technology (RUET)
               </p>
               <p style={{ fontSize: 11.5, color: '#64748b', margin: '2px 0 0' }}>
-                {batch} · {semester} {studentId && `· ${studentId}`}
+                {batch} {semester && `· ${semester}`} {studentId && `· ${studentId}`}
               </p>
             </div>
             <div style={{ textAlign: 'right' }}>
@@ -310,19 +318,19 @@ export default function CVGenerator() {
             <div>
               <b style={{ color: '#0f172a' }}>Engineering &amp; Core Tools: </b>
               <span style={{ color: '#475569' }}>
-                {skills.length > 0 ? skills.join(' · ') : 'Embedded Systems · Circuit Design · Altium · MATLAB · DSP'}
+                {skills.join(' · ')}
               </span>
             </div>
             <div>
               <b style={{ color: '#0f172a' }}>Programming &amp; Firmware: </b>
               <span style={{ color: '#475569' }}>
-                {languages.length > 0 ? languages.join(' · ') : 'C/C++ · Python · FreeRTOS · Assembly · SQL'}
+                {languages.join(' · ')}
               </span>
             </div>
             <div>
               <b style={{ color: '#0f172a' }}>Specialization Areas: </b>
               <span style={{ color: '#475569' }}>
-                {p.researchInterest || 'Wireless Telemetry, High-Frequency Systems, Hardware Prototyping'}
+                {String(p.researchInterest || 'Wireless Telemetry, High-Frequency Systems, Hardware Prototyping')}
               </span>
             </div>
             <div>
@@ -348,29 +356,35 @@ export default function CVGenerator() {
           >
             Selected Engineering Projects
           </h2>
-          {projects?.length > 0 ? (
-            projects.slice(0, 3).map((proj) => (
-              <div key={proj._id} style={{ marginBottom: 12 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                  <b style={{ fontSize: 13, color: '#0f172a' }}>{proj.title}</b>
-                  {proj.techStack?.length > 0 && (
-                    <small style={{ fontSize: 11, color: accentColor, fontWeight: 600 }}>
-                      [{proj.techStack.join(', ')}]
+          {Array.isArray(projects) && projects.length > 0 ? (
+            projects.slice(0, 3).map((proj, idx) => {
+              const projTitle = typeof proj === 'string' ? proj : String(proj?.title || 'Engineering Project')
+              const projStack = Array.isArray(proj?.techStack) ? proj.techStack : []
+              const projDesc = typeof proj === 'object' && proj?.description ? String(proj.description) : ''
+              const projGithub = typeof proj === 'object' && proj?.github ? String(proj.github) : ''
+              return (
+                <div key={proj?._id || idx} style={{ marginBottom: 12 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <b style={{ fontSize: 13, color: '#0f172a' }}>{projTitle}</b>
+                    {projStack.length > 0 && (
+                      <small style={{ fontSize: 11, color: accentColor, fontWeight: 600 }}>
+                        [{projStack.join(', ')}]
+                      </small>
+                    )}
+                  </div>
+                  {projDesc && (
+                    <p style={{ fontSize: 11.8, color: '#334155', margin: '2px 0 0', lineHeight: 1.45 }}>
+                      {projDesc}
+                    </p>
+                  )}
+                  {projGithub && (
+                    <small style={{ fontSize: 10.5, color: '#64748b', display: 'block', marginTop: 1 }}>
+                      Code: {projGithub}
                     </small>
                   )}
                 </div>
-                {proj.description && (
-                  <p style={{ fontSize: 11.8, color: '#334155', margin: '2px 0 0', lineHeight: 1.45 }}>
-                    {proj.description}
-                  </p>
-                )}
-                {proj.github && (
-                  <small style={{ fontSize: 10.5, color: '#64748b', display: 'block', marginTop: 1 }}>
-                    Code: {proj.github}
-                  </small>
-                )}
-              </div>
-            ))
+              )
+            })
           ) : (
             <div style={{ marginBottom: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -385,7 +399,7 @@ export default function CVGenerator() {
         </section>
 
         {/* 5. PUBLICATIONS & RESEARCH */}
-        {showPublications && publications?.length > 0 && (
+        {showPublications && publications.length > 0 && (
           <section style={{ marginBottom: 18 }}>
             <h2
               style={{
@@ -401,11 +415,16 @@ export default function CVGenerator() {
             >
               Publications &amp; Academic Research
             </h2>
-            {publications.map((pub, idx) => (
-              <div key={idx} style={{ marginBottom: 8, fontSize: 12, color: '#334155' }}>
-                <b style={{ color: '#0f172a' }}>{pub.title}</b> — <i>{pub.venue || 'IEEE Conference / Journal'}</i> ({pub.year || '2026'})
-              </div>
-            ))}
+            {publications.map((pub, idx) => {
+              const pubTitle = typeof pub === 'string' ? pub : String(pub?.title || pub?.name || 'Research Paper')
+              const pubVenue = typeof pub === 'object' && pub?.venue ? String(pub.venue) : 'IEEE Conference / Journal'
+              const pubYear = typeof pub === 'object' && pub?.year ? String(pub.year) : '2026'
+              return (
+                <div key={idx} style={{ marginBottom: 8, fontSize: 12, color: '#334155' }}>
+                  <b style={{ color: '#0f172a' }}>{pubTitle}</b> — <i>{pubVenue}</i> ({pubYear})
+                </div>
+              )
+            })}
           </section>
         )}
 
@@ -429,11 +448,16 @@ export default function CVGenerator() {
             <div>
               • <b>Member, RUET Career &amp; Innovation Society</b> (Active engineering leadership)
             </div>
-            {certifications.map((c, idx) => (
-              <div key={idx}>
-                • <b>{c.title || c}</b> {c.issuer ? `— ${c.issuer}` : ''} {c.year ? `(${c.year})` : ''}
-              </div>
-            ))}
+            {certifications.map((c, idx) => {
+              const certName = typeof c === 'string' ? c : String(c?.name || c?.title || 'Certified Engineering Specialization')
+              const certIssuer = typeof c === 'object' && c?.issuer ? ` — ${c.issuer}` : ''
+              const certDate = typeof c === 'object' && (c?.date || c?.year) ? ` (${c.date || c.year})` : ''
+              return (
+                <div key={idx}>
+                  • <b>{certName}</b>{certIssuer}{certDate}
+                </div>
+              )
+            })}
           </div>
         </section>
 
