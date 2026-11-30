@@ -423,139 +423,145 @@ Select a role or ask me anything below!`
   }
 
   return (
-    <section className="section ai-chatbot-section" id="ai-advisor" style={{ background: 'linear-gradient(180deg, var(--bg) 0%, rgba(17,24,39,0.85) 100%)' }}>
+    <section className="section ai-chatbot-section" id="ai-advisor" style={{ padding: '48px 0' }}>
       <div className="wrap">
-        <div className="sec-head" style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div className="sec-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 auto 12px' }}>
-            <span>✨</span> AI Career & Academic Advisor
-          </div>
-          <h2 style={{ fontSize: 'clamp(24px, 3.2vw, 36px)', margin: '0 0 10px' }}>
-            Intelligent Guidance for Every RUETian
-          </h2>
-          <p className="sec-desc" style={{ maxWidth: 640, margin: '0 auto' }}>
-            Tailored roadmaps for students, research mentorship tools for faculty, and collaborative networking for alumni.
-          </p>
-        </div>
-
-        {/* ROLE SELECTOR BUTTONS */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 24, flexWrap: 'wrap' }}>
-          {[
-            { id: 'Student', label: '🎓 For Students', desc: 'Careers, Study Abroad & CV' },
-            { id: 'Faculty', label: '👨‍🏫 For Faculty', desc: 'Research & Mentorship' },
-            { id: 'Alumni', label: '💼 For Alumni', desc: 'Hiring & Mentoring' },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                setActiveCategory(cat.id)
-                setMessages((prev) => [
-                  ...prev,
-                  {
-                    sender: 'bot',
-                    text: `Switched to **${cat.label}** mode. How can I assist you with ${cat.desc.toLowerCase()}?`
-                  }
-                ])
-              }}
-              className={`btn ${activeCategory === cat.id ? 'btn-primary' : 'btn-ghost'}`}
+        <div style={{ maxWidth: 740, margin: '0 auto' }}>
+          {/* SLEEK COMPACT CHAT WINDOW */}
+          <div
+            className="smart-chat-card"
+            style={{
+              background: 'var(--panel)',
+              border: '1px solid var(--line-bright)',
+              borderRadius: 16,
+              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.25)',
+              display: 'flex',
+              flexDirection: 'column',
+              height: 520,
+              overflow: 'hidden',
+              position: 'relative',
+            }}
+          >
+            {/* CHAT HEADER: BOT IDENTITY & ROLE PILLS */}
+            <div
               style={{
-                borderRadius: 'var(--radius)',
-                padding: '9px 18px',
-                fontSize: 13.5,
-                fontWeight: 600,
-                border: activeCategory === cat.id ? 'none' : '1px solid var(--line)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '12px 18px',
+                borderBottom: '1px solid var(--line)',
+                background: 'rgba(255, 255, 255, 0.02)',
+                flexWrap: 'wrap',
+                gap: 10,
               }}
             >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* CHAT CONTAINER */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 20,
-            background: 'var(--panel)',
-            border: '1px solid var(--line)',
-            borderRadius: 'var(--radius-lg)',
-            boxShadow: 'var(--shadow-md)',
-            overflow: 'hidden',
-          }}
-        >
-          {/* LEFT: QUICK TOPICS & GUIDELINES */}
-          <div style={{ padding: 24, borderRight: '1px solid var(--line)', background: 'rgba(0,0,0,0.15)' }}>
-            <h4 style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--text-mute)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
-              ⚡ Quick Suggestions ({activeCategory})
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {SUGGESTED_PROMPTS[activeCategory].map((prompt, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => handleSend(prompt)}
+              {/* Bot Info */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div
                   style={{
-                    textAlign: 'left',
-                    background: 'var(--panel-2)',
-                    border: '1px solid var(--line)',
-                    borderRadius: 'var(--radius)',
-                    padding: '10px 14px',
-                    color: 'var(--text)',
-                    fontSize: 13,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
+                    width: 32,
+                    height: 32,
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, #2563eb, #38bdf8)',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 8,
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--accent)'
-                    e.currentTarget.style.background = 'rgba(59,130,246,0.1)'
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--line)'
-                    e.currentTarget.style.background = 'var(--panel-2)'
+                    justifyContent: 'center',
+                    fontSize: 15,
+                    boxShadow: '0 2px 8px rgba(37,99,235,0.35)',
+                    flexShrink: 0,
                   }}
                 >
-                  <span style={{ color: 'var(--accent)' }}>💬</span>
-                  <span style={{ flex: 1 }}>{prompt}</span>
-                  <span style={{ opacity: 0.6 }}>→</span>
+                  🤖
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <b style={{ fontSize: 13.5, color: 'var(--text)' }}>RUET AI Advisor</b>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        fontSize: 11,
+                        color: '#22c55e',
+                        background: 'rgba(34,197,94,0.1)',
+                        padding: '1px 6px',
+                        borderRadius: 10,
+                        fontWeight: 600,
+                      }}
+                    >
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e' }} />
+                      Online
+                    </span>
+                  </div>
+                  <small style={{ fontSize: 11, color: 'var(--text-faint)' }}>Career & Academic Assistant</small>
+                </div>
+              </div>
+
+              {/* Role Toggle Pills & Reset */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                {[
+                  { id: 'Student', label: '🎓 Students' },
+                  { id: 'Faculty', label: '👨‍🏫 Faculty' },
+                  { id: 'Alumni', label: '💼 Alumni' },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory(cat.id)
+                      setMessages((prev) => [
+                        ...prev,
+                        {
+                          sender: 'bot',
+                          text: `Switched to **${cat.label}** mode. What would you like guidance on?`,
+                        },
+                      ])
+                    }}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 16,
+                      fontSize: 11.5,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      background: activeCategory === cat.id ? 'var(--signal)' : 'var(--panel-2)',
+                      color: activeCategory === cat.id ? '#fff' : 'var(--text-mute)',
+                      border: activeCategory === cat.id ? 'none' : '1px solid var(--line)',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={clearChat}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--text-faint)',
+                    fontSize: 12,
+                    cursor: 'pointer',
+                    padding: '4px 6px',
+                    marginLeft: 4,
+                  }}
+                  title="Clear conversation"
+                >
+                  Reset
                 </button>
-              ))}
-            </div>
-
-            <div style={{ marginTop: 24, padding: 14, background: 'rgba(45,212,191,0.08)', border: '1px solid var(--teal-dim)', borderRadius: 'var(--radius)' }}>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
-                <span style={{ fontSize: 16 }}>💡</span>
-                <b style={{ fontSize: 13, color: 'var(--teal)' }}>Pro-tip for {activeCategory}s</b>
               </div>
-              <p style={{ margin: 0, fontSize: 12, color: 'var(--text-mute)', lineHeight: 1.5 }}>
-                {activeCategory === 'Student' && 'You can ask specific questions like "How to contact German professors" or "Embedded engineer skills gap" to get tailored roadmaps.'}
-                {activeCategory === 'Faculty' && 'Use this advisor to formulate research project descriptions and outline clear expectations for undergraduate research students.'}
-                {activeCategory === 'Alumni' && 'Your guidance helps juniors bridge the gap between academic theory and real-world engineering practices. Thank you for giving back!'}
-              </p>
-            </div>
-          </div>
-
-          {/* RIGHT: LIVE INTERACTIVE CHAT CONSOLE */}
-          <div style={{ display: 'flex', flexDirection: 'column', height: 480, background: 'var(--panel)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 18px', borderBottom: '1px solid var(--line)', background: 'rgba(0,0,0,0.1)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 8px #22c55e' }} />
-                <span style={{ fontSize: 13, fontWeight: 600 }}>RUET AI Advisor</span>
-                <span style={{ fontSize: 11, padding: '2px 6px', background: 'var(--panel-2)', borderRadius: 4, color: 'var(--text-faint)' }}>Online</span>
-              </div>
-              <button
-                onClick={clearChat}
-                style={{ background: 'none', border: 'none', color: 'var(--text-faint)', fontSize: 12, cursor: 'pointer' }}
-                title="Clear chat messages"
-              >
-                Reset
-              </button>
             </div>
 
             {/* MESSAGES LIST */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div
+              style={{
+                flex: 1,
+                overflowY: 'auto',
+                padding: '16px 18px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+                background: 'var(--bg)',
+              }}
+            >
               {messages.map((m, idx) => (
                 <div
                   key={idx}
@@ -572,15 +578,15 @@ Select a role or ask me anything below!`
                       alignItems: 'flex-start',
                       gap: 8,
                       flexDirection: m.sender === 'user' ? 'row-reverse' : 'row',
-                      maxWidth: '85%',
+                      maxWidth: '88%',
                     }}
                   >
                     <div
                       style={{
-                        width: 28,
-                        height: 28,
+                        width: 26,
+                        height: 26,
                         borderRadius: '50%',
-                        background: m.sender === 'user' ? 'var(--accent)' : 'var(--panel-2)',
+                        background: m.sender === 'user' ? 'var(--signal)' : 'var(--panel-2)',
                         border: '1px solid var(--line)',
                         display: 'flex',
                         alignItems: 'center',
@@ -593,15 +599,14 @@ Select a role or ask me anything below!`
                     </div>
                     <div
                       style={{
-                        background: m.sender === 'user' ? 'var(--accent)' : 'var(--panel-2)',
+                        background: m.sender === 'user' ? 'var(--signal)' : 'var(--panel)',
                         color: m.sender === 'user' ? '#fff' : 'var(--text)',
-                        padding: '10px 14px',
-                        borderRadius: 'var(--radius)',
+                        padding: '9px 13px',
+                        borderRadius: 12,
                         fontSize: 13,
-                        lineHeight: 1.55,
+                        lineHeight: 1.5,
                         border: m.sender === 'user' ? 'none' : '1px solid var(--line)',
-                        whiteSpace: 'pre-line',
-                        wordBreak: 'break-word',
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
                       }}
                     >
                       {m.sender === 'bot' ? <FormattedText text={m.text} /> : m.text}
@@ -611,15 +616,93 @@ Select a role or ask me anything below!`
               ))}
               {typing && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--panel-2)', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>
+                  <div
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: '50%',
+                      background: 'var(--panel-2)',
+                      border: '1px solid var(--line)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 12,
+                    }}
+                  >
                     🤖
                   </div>
-                  <div style={{ background: 'var(--panel-2)', border: '1px solid var(--line)', padding: '8px 14px', borderRadius: 'var(--radius)', fontSize: 12, color: 'var(--text-faint)' }}>
-                    Thinking and gathering advice…
+                  <div
+                    style={{
+                      background: 'var(--panel)',
+                      border: '1px solid var(--line)',
+                      padding: '6px 12px',
+                      borderRadius: 12,
+                      fontSize: 12,
+                      color: 'var(--text-faint)',
+                    }}
+                  >
+                    Gathering tailored advice…
                   </div>
                 </div>
               )}
               <div ref={chatEndRef} />
+            </div>
+
+            {/* HORIZONTAL SUGGESTION CHIPS */}
+            <div
+              style={{
+                display: 'flex',
+                gap: 6,
+                padding: '8px 14px',
+                background: 'var(--panel)',
+                borderTop: '1px solid var(--line)',
+                overflowX: 'auto',
+                scrollbarWidth: 'none',
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 11,
+                  color: 'var(--text-faint)',
+                  alignSelf: 'center',
+                  whiteSpace: 'nowrap',
+                  marginRight: 4,
+                }}
+              >
+                Suggestions:
+              </span>
+              {SUGGESTED_PROMPTS[activeCategory].map((prompt, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => handleSend(prompt)}
+                  style={{
+                    background: 'var(--panel-2)',
+                    border: '1px solid var(--line)',
+                    borderRadius: 14,
+                    padding: '3px 10px',
+                    fontSize: 11.5,
+                    color: 'var(--text)',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    transition: 'all 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--signal)'
+                    e.currentTarget.style.color = 'var(--signal)'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--line)'
+                    e.currentTarget.style.color = 'var(--text)'
+                  }}
+                >
+                  <span>💬</span>
+                  <span>{prompt}</span>
+                </button>
+              ))}
             </div>
 
             {/* CHAT INPUT FORM */}
@@ -630,21 +713,29 @@ Select a role or ask me anything below!`
               }}
               style={{
                 display: 'flex',
-                padding: 12,
+                padding: '10px 14px',
+                background: 'var(--panel)',
                 borderTop: '1px solid var(--line)',
                 gap: 8,
-                background: 'rgba(0,0,0,0.15)',
+                alignItems: 'center',
               }}
             >
               <input
                 type="text"
                 className="ui-input"
-                style={{ flex: 1, margin: 0, height: 40 }}
-                placeholder={`Ask any career or academic question for ${activeCategory}s...`}
+                style={{
+                  flex: 1,
+                  margin: 0,
+                  height: 38,
+                  borderRadius: 20,
+                  padding: '0 16px',
+                  fontSize: 13,
+                }}
+                placeholder={`Ask any question for ${activeCategory}s...`}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
               />
-              <Button type="submit" variant="primary" style={{ padding: '0 16px', height: 40 }}>
+              <Button type="submit" variant="primary" style={{ height: 38, borderRadius: 20, padding: '0 18px', fontSize: 13 }}>
                 Send
               </Button>
             </form>
