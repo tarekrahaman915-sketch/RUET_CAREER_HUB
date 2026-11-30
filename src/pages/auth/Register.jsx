@@ -103,6 +103,11 @@ export default function Register() {
           <Button type="submit" variant="primary" block disabled={loading}>
             {loading ? 'Creating…' : t('auth_registerBtn')}
           </Button>
+          {loading && (
+            <p style={{ color: 'var(--text-faint)', fontSize: 12, marginTop: 10, textAlign: 'center', lineHeight: 1.4 }}>
+              Connecting to server… (Render free tier may take ~30–50s to wake up if idle)
+            </p>
+          )}
         </form>
         <div className="auth-foot">
           {t('auth_alreadyHave')} <Link to="/login">{t('auth_signInLink')}</Link>

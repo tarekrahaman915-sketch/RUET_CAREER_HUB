@@ -73,6 +73,11 @@ export default function Login() {
           <Button type="submit" variant="primary" block disabled={loading}>
             {loading ? 'Signing in…' : t('auth_signInBtn')}
           </Button>
+          {loading && (
+            <p style={{ color: 'var(--text-faint)', fontSize: 12, marginTop: 10, textAlign: 'center', lineHeight: 1.4 }}>
+              Connecting to server… (Render free tier may take ~30–50s to wake up if idle)
+            </p>
+          )}
         </form>
         {import.meta.env.DEV && (
           <div className="demo-box">
