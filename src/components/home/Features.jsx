@@ -157,18 +157,18 @@ export default function Features() {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 24,
-              boxShadow: '0 12px 36px rgba(0, 0, 0, 0.25)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
             <div style={{ maxWidth: 560 }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', padding: '4px 12px', borderRadius: 999, marginBottom: 12 }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 8px #22c55e' }} />
-                <span style={{ fontSize: 12, fontWeight: 600, color: '#4ade80' }}>RUET Career AI Advisor · 24/7 Live</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--success-dim)', border: '1px solid rgba(34, 197, 94, 0.35)', padding: '4px 12px', borderRadius: 999, marginBottom: 12 }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--success)', boxShadow: '0 0 8px var(--success)' }} />
+                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--success)' }}>RUET Career AI Advisor · 24/7 Live</span>
               </div>
               <h2 style={{ fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, margin: '0 0 10px', color: 'var(--text)' }}>
                 Need guideline? We're here to help.
               </h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: 15, margin: 0, lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-mute)', fontSize: 15, margin: 0, lineHeight: 1.6 }}>
                 Get instant advice on <strong>DAAD & US higher studies</strong>, <strong>Embedded & Software engineering roadmaps</strong>, <strong>undergraduate research</strong>, and <strong>ATS resume preparation</strong>.
               </p>
             </div>

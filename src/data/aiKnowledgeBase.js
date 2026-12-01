@@ -144,7 +144,7 @@ export const KNOWLEDGE_BASE = [
   }
 ]
 
-export function findAIResponse(query, activeCategory) {
+export function findAIResponse(query) {
   const q = query.toLowerCase().trim()
   if (!q) return null
 
@@ -252,7 +252,6 @@ The **Department of ETE** at RUET is a premier engineering program focusing on m
 
   for (const item of KNOWLEDGE_BASE) {
     let score = 0
-    if (activeCategory && item.category === activeCategory) score += 2
 
     for (const kw of item.keywords) {
       if (q.includes(kw)) score += 5
@@ -278,15 +277,10 @@ The **Department of ETE** at RUET is a premier engineering program focusing on m
   return `### 🤖 RUET Career HUB AI Advisor
 Thank you for your question regarding **"${query}"**!
 
-Here is tailored guidance for RUETians:
-- **For Students:**
-  - Check the **Career Paths** (\`/careers\`) and **Roadmaps** (\`/roadmaps\`) section for step-by-step milestones.
-  - Explore the **Find people** (\`/people\`) directory to connect with RUET faculty and alumni researchers.
-  - Review live scholarship windows on the **Study Abroad** (\`/study-abroad\`) page.
-- **For Faculty:**
-  - Share project opportunities and departmental notices from your **Faculty Dashboard**.
-- **For Alumni:**
-  - Offer guidance or review junior resumes through the **Mentors** (\`/mentors\`) portal.
+Here are helpful places you can explore right away on RUET Career HUB:
+- **Career Paths & Roadmaps:** Step-by-step skill milestones under **Careers** (\`/careers\`) and **Roadmaps** (\`/roadmaps\`).
+- **Study Abroad & Scholarships:** Open deadlines for DAAD, MEXT, Erasmus, Chevening, and more on **Study Abroad** (\`/study-abroad\`).
+- **People & Research Mentors:** Connect with RUET faculty, researchers, and alumni in **Find people** (\`/people\`) and **Mentors** (\`/mentors\`).
 
-💡 *Tip: Try asking about specific topics like **"DAAD Germany"**, **"Embedded Systems roadmap"**, **"US RA/TA funding"**, **"CV writing tips"**, or **"Telecom 5G careers"**!*`
+💡 *Tip: Try asking about **"DAAD Germany"**, **"Embedded Systems roadmap"**, **"US RA/TA funding"**, **"CV writing tips"**, **"Undergraduate thesis"**, or **"Telecom 5G careers"**!*`
 }

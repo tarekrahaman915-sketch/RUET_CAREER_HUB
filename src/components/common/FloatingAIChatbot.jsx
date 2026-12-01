@@ -21,9 +21,9 @@ function parseInline(text) {
     if (match[2]) {
       parts.push(<strong key={key++} style={{ fontWeight: 600 }}>{match[2]}</strong>)
     } else if (match[3]) {
-      parts.push(<code key={key++} style={{ background: 'rgba(255,255,255,0.1)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>{match[3]}</code>)
+      parts.push(<code key={key++} style={{ background: 'var(--accent-dim)', color: 'var(--text)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>{match[3]}</code>)
     } else if (match[4] && match[5]) {
-      parts.push(<a key={key++} href={match[5]} target="_blank" rel="noreferrer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>{match[4]}</a>)
+      parts.push(<a key={key++} href={match[5]} target="_blank" rel="noreferrer" style={{ color: 'var(--info)', textDecoration: 'underline', fontWeight: 500 }}>{match[4]}</a>)
     }
     remaining = remaining.substring(matchIndex + match[0].length)
   }
@@ -42,7 +42,7 @@ function FormattedText({ text }) {
         if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
           return (
             <div key={idx} style={{ display: 'flex', gap: 6, margin: '2px 0', paddingLeft: 4 }}>
-              <span style={{ color: '#38bdf8', flexShrink: 0 }}>•</span>
+              <span style={{ color: 'var(--info)', flexShrink: 0 }}>•</span>
               <span style={{ flex: 1 }}>{parseInline(line.trim().slice(2))}</span>
             </div>
           )
@@ -51,7 +51,7 @@ function FormattedText({ text }) {
           const match = line.trim().match(/^(\d+)\.\s(.*)/)
           return (
             <div key={idx} style={{ display: 'flex', gap: 6, margin: '2px 0', paddingLeft: 2 }}>
-              <span style={{ fontWeight: 600, color: '#38bdf8', flexShrink: 0 }}>{match[1]}.</span>
+              <span style={{ fontWeight: 600, color: 'var(--info)', flexShrink: 0 }}>{match[1]}.</span>
               <span style={{ flex: 1 }}>{parseInline(match[2])}</span>
             </div>
           )
@@ -68,39 +68,25 @@ function FormattedText({ text }) {
 export default function FloatingAIChatbot() {
   const [isOpen, setIsOpen] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('Student')
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: `Hello! I am the **RUET Career HUB AI Advisor**. 
-I can help students with career roadmaps & study abroad, faculty with research guidance, and alumni with mentorship.
-Select a role or ask me anything below!`
+      text: `Hello! I am the **RUET Career HUB AI Advisor**.
+I can help with career roadmaps, study abroad scholarships, research guidance, mentorship, and CV tips.
+Ask me anything below!`
     }
   ])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
   const chatEndRef = useRef(null)
 
-  // Suggested Prompts by role
-  const SUGGESTED_PROMPTS = {
-    Student: [
-      'How to prepare for DAAD / Germany higher studies?',
-      'Roadmap for Embedded Systems & Firmware roles',
-      'How to get RA/TA funding in the USA?',
-      'Telecom & 5G/6G engineering career advice',
-      'Checklist for an ATS-friendly engineering CV'
-    ],
-    Faculty: [
-      'Guidelines for undergraduate research mentorship',
-      'How to post research opportunities on Career HUB?',
-      'Tips for evaluating student recommendation requests'
-    ],
-    Alumni: [
-      'How can I mentor RUET students on CVs & interviews?',
-      'How to post job openings and referrals for juniors?',
-      'Transitioning from RUET to global tech careers'
-    ]
-  }
+  const SUGGESTED_PROMPTS = [
+    'How to prepare for DAAD / Germany higher studies?',
+    'Roadmap for Embedded Systems & Firmware roles',
+    'How to get RA/TA funding in the USA?',
+    'Checklist for an ATS-friendly engineering CV',
+    'Undergraduate thesis & research guidance'
+  ]
 
   // Scroll to top watcher
   useEffect(() => {
@@ -142,8 +128,8 @@ Select a role or ask me anything below!`
     setInput('')
     setTyping(true)
 
-    // Ultra-fast instant response (40ms) so students never wait
-    const replyText = findAIResponse(query, activeCategory)
+    // Ultra-fast instant response (40ms) so users never wait
+    const replyText = findAIResponse(query)
     setTimeout(() => {
       setMessages((prev) => [...prev, { sender: 'bot', text: replyText }])
       setTyping(false)
@@ -165,7 +151,7 @@ Select a role or ask me anything below!`
     setMessages([
       {
         sender: 'bot',
-        text: `Chat reset. Ask me any question for **${activeCategory}s** or select a quick topic below!`
+        text: `Chat reset. Ask me any career, research, or study abroad question below!`
       }
     ])
   }
@@ -217,20 +203,6 @@ Select a role or ask me anything below!`
             </div>
           </div>
 
-          {/* Role Pills */}
-          <div className="floating-chat-roles">
-            {['Student', 'Faculty', 'Alumni'].map((role) => (
-              <button
-                key={role}
-                type="button"
-                className={`floating-role-chip ${activeCategory === role ? 'active' : ''}`}
-                onClick={() => setActiveCategory(role)}
-              >
-                {role}
-              </button>
-            ))}
-          </div>
-
           {/* Messages Area */}
           <div className="floating-chat-messages">
             {messages.map((m, idx) => (
@@ -263,11 +235,11 @@ Select a role or ask me anything below!`
 
             {/* Suggested guideline prompt pills */}
             <div style={{ marginTop: 8 }}>
-              <small style={{ color: 'var(--text-faint, #94a3b8)', fontSize: 11, fontWeight: 600 }}>
-                💡 Suggested topics for {activeCategory}s:
+              <small style={{ color: 'var(--text-faint)', fontSize: 11, fontWeight: 600 }}>
+                💡 Suggested topics:
               </small>
               <div className="floating-prompt-chips">
-                {(SUGGESTED_PROMPTS[activeCategory] || []).map((prompt, i) => (
+                {SUGGESTED_PROMPTS.map((prompt, i) => (
                   <button
                     key={i}
                     type="button"
