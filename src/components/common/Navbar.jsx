@@ -107,7 +107,7 @@ export default function Navbar() {
         <nav className="site-nav">
           <NavLink to="/" target="_self" className="logo" onClick={handleNav('/')}>
             <Logo />
-            RUET Carrier HUB
+            RUET Career HUB
           </NavLink>
 
           <div className="nav-links">

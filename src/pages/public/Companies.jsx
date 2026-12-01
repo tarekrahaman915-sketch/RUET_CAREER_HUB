@@ -20,7 +20,7 @@ export default function Companies() {
 
   const companies = useMemo(() => {
     const known = new Map(SAMPLE_COMPANIES.map((c) => [c.name, c]))
-    const fromJobs = Object.keys(statsByCompany).map((name) => known.get(name) || { name, domain: 'Hiring on RUET Carrier HUB' })
+    const fromJobs = Object.keys(statsByCompany).map((name) => known.get(name) || { name, domain: 'Hiring on RUET Career HUB' })
     const rest = SAMPLE_COMPANIES.filter((c) => !statsByCompany[c.name])
     const all = [...fromJobs, ...rest]
     const needle = q.trim().toLowerCase()

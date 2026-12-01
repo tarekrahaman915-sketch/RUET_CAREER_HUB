@@ -46,7 +46,7 @@ app.use(
 app.use(express.json())
 app.use('/uploads', express.static(path.resolve('uploads')))
 
-app.get('/', (req, res) => res.json({ message: 'RUET Carrier HUB API is running', ok: true }))
+app.get('/', (req, res) => res.json({ message: 'RUET Career HUB API is running', ok: true }))
 app.get('/api/health', (req, res) => res.json({ ok: true }))
 
 app.use('/api/auth', authRoutes)
@@ -74,7 +74,7 @@ const port = process.env.PORT || 5000
 
 connectDB()
   .then(() => {
-    app.listen(port, () => console.log(`RUET Carrier HUB API running on http://localhost:${port}`))
+    app.listen(port, () => console.log(`RUET Career HUB API running on http://localhost:${port}`))
   })
   .catch((err) => {
     console.error('Failed to start server:', err.message)

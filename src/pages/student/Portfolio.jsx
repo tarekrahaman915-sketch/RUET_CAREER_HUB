@@ -79,7 +79,7 @@ export default function Portfolio() {
             ))}
           </div>
           <div className="id-url">
-            carrierhub.ruet/{(user.name || 'your-name').toLowerCase().replace(/\s+/g, '.')}
+            careerhub.ruet/{(user.name || 'your-name').toLowerCase().replace(/\s+/g, '.')}
           </div>
         </div>
       </div>

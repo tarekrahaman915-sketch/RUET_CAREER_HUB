@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="foot-col">
             <div className="logo" style={{ marginBottom: 14 }}>
               <Logo />
-              RUET Carrier HUB
+              RUET Career HUB
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-mute)', maxWidth: 220 }}>
               {t('footer_tagline')}

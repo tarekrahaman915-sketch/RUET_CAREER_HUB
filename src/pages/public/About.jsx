@@ -5,7 +5,7 @@ export default function About() {
         <div className="sec-tag">About</div>
         <h1>One university, one board.</h1>
         <p className="lead">
-          RUET Carrier HUB is Rajshahi University of Engineering & Technology's platform for career
+          RUET Career HUB is Rajshahi University of Engineering & Technology's platform for career
           development — open to every department, not just one — built to keep students, alumni, faculty, and
           recruiters working from the same source of truth, from a first internship application to a funded PhD.
         </p>
